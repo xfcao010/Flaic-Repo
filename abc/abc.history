@@ -1,0 +1,358 @@
+read ../vtr_flow/scripts/temp/0_stereovision3.parmys.blif
+read ../vtr_flow/scripts/temp/0_stereovision3.raw.abc.blif
+if -K 6
+read ../vtr_flow/scripts/temp/1_stereovision3.abc.blif
+read ../vtr_flow/scripts/temp/stereovision3.abc.blif
+write_hie -h
+write_blif -h
+read ../vtr_flow/scripts/temp/stereovision3.pre-vpr.blif
+dsd_load
+dsd_load -h
+if -h
+dsd_save
+dsd_save -h
+abc 01> 
+read i10.aig
+if -n -K 6
+dsd_ps
+dsd_save a.dsd
+ps > a.txt
+echo "ps" > a.txt
+ps 1>a.txt
+abc 03> 
+source -s abc.rc
+ifraig -h
+fraig -h
+ifraig -v;ps
+rw;ps
+rw;ifraig;ps
+b;ps
+dc2 -h
+rw -h
+resyn2;ps
+compress2;ps
+dch -h
+dchoice -h
+choice -h
+mfs -h
+mfs2 -h
+read i10.aig
+if -h
+read ../vtr_flow/scripts/result6_abc_blif
+dsd_save a.dsd
+dsd_save b.dsd
+source -s abc.rc
+read ../vtr_flow/scripts/result6_abc_blif/bgm.abc.blif
+if -n -K 6
+dsd_save c.dsd
+dsd -h
+dsd_match -h
+dsd_merge -h
+sim -h
+dsd_ps
+dsd_ps -h
+dsd_ps -v
+dsd_load a.txt
+read ../vtr_flow
+read ../vtr_flow/scripts/result_baseline/arm_core/arm_core.parmys.blif
+strash
+dch -f
+abc 01> 
+dsd_load lib_all.dsd 
+import_match_result final.txt 
+scorr -v
+read ../vtr-verilog-to-routing/vtr_flow/scripts/prepacked.blif 
+cec ../vtr-verilog-to-routing/vtr_flow/scripts/result_target_vtr/arm_core/arm_core.parmys.abc.prepack.blif ../vtr-verilog-to-routing/vtr_flow/scripts/result_target_vtr/arm_core/arm_core.parmys.abc.blif 
+read i10.aig 
+if -K 8
+st;ifraig;scorr;dc2;dch -f;if -K 8
+read ../vtr-verilog-to-routing/vtr_flow/scripts/prepacked.blif
+read ../abc_old/parmys_vtr/arm_core.parmys.blif 
+ifraig
+scorr
+st;dch -f
+dch -f
+read i10.aig 
+read ../abc_old/parmys_vtr/arm_core.parmys.blif
+read ../abc_old/parmys_vtr/LU32PEEng.parmys.blif 
+st;ifraig;dc2
+if -K 8
+read ../abc_old/parmys_vtr/bgm.parmys.blif 
+st;ifraig;dc2;dch -f
+read ../abc_old/parmys_vtr/bgm.parmys.blif
+st;dch -f
+read ../abc_old/parmys_vtr/LU32PEEng.parmys.bli
+st;dc2
+read ../abc_old/parmys_vtr/LU32PEEng.parmys.blif
+st;dc2;if -K 8
+read i10.aig 
+if -K 8
+read  ../abc_old/parmys_vtr/arm_core.parmys.blif 
+ifraig;scorr;dc2;dch -f
+dsd_load lib_all.dsd 
+st;ifraig;scorr;dc2;dch -f
+if -k -K 8;mfs2
+read i10.aig 
+dch -f
+if -k -K 8
+read ../abc_old/parmys_vtr/arm_core.parmys.blif 
+st;ifraig;dc2;dch -f;if -k -K 8
+read ../abc_old/parmys_vtr/arm_core.parmys.blif
+sd_load ../abc_old/lib_all_big.dsd
+dsd_load ../abc_old/lib_all_big.dsd
+read i10.aig 
+if -k -k 8
+read ../abc_old/parmys_vtr/arm_core.parmys.blif 
+dsd_load ../abc_old/lib_all_big.dsd 
+st;ifraig;scorr;dc2;dch -f;if -k -K 8
+mfs2
+dsd_load lib_all_big.dsd 
+write_blif a.blif
+read ../abc_old/parmys_vtr/arm_core.parmys.bli
+dsd_load lib_all_big.ds
+dsd_load lib_all_big.dsd
+read ../abc_old/parmys_vtr/arm_core.parmys.blif
+st;ifraig;scorr;dc2;dch -f
+if -kv -K 8
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif;st;ifraig;scorr;dc2;dch -f;if -kv -K 8;
+write_blif a.blif
+resyn2
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif;st;ifraig;scorr;dc2;
+dc2
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif;st;ifraig;scorr;dc2;
+if -k -K 8
+st;dc2
+dc2 -h
+resyn2 -h
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif;st;ifraig;scorr;dc2;dch -f ;if -kv -K 8
+source -s abc.rc
+if(pCut->nLeaves >= 6 && !pCut->fUseless && pCut->dummy == 1)
+            {
+                if(pCut0->nLeaves <= 6 && pCut0->nLeaves > 1 && pCut0->dummy == 2 && pCut1->nLeaves <= 6 && pCut1->nLeaves > 1 && pCut1->dummy == 2 )
+                    {
+                        pCut->left_Id = If_ObjFanin0(pObj)->Id;
+                        pCut->right_Id = If_ObjFanin1(pObj)->Id;
+                        assert(pCut->left_Id<pObj->Id && pCut->right_Id<pObj->Id);
+                    }
+            }
+            else if(pCut->nLeaves <=6 && pCut->nLeaves >4 && !pCut->fUseless )
+            {
+                if(pCut0->nLeaves <= 4 && pCut0->nLeaves > 1 && pCut1->nLeaves <= 4  && pCut1->nLeaves > 1)
+                {
+                    pCut->left_Id = If_ObjFanin0(pObj)->Id;
+                    pCut->right_Id = If_ObjFanin1(pObj)->Id;
+                    assert(pCut->left_Id<pObj->Id && pCut->right_Id<pObj->Id);
+                }
+            }
+            else
+            {
+                pCut->left_Id = 0;
+                pCut->right_Id = 0;
+                assert(pCut->left_Id<pObj->Id && pCut->right_Id<pObj->Id);
+            }
+        
+dsd_load lib_all_big.dsd ;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;ifraig;scorr;dc2;dch -f;if -kv -K 8
+dsd_load lib_all_big.dsd ;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+dsd_ps -v
+read i10.aig 
+if -kv -K 8
+import_match_result ../abc_old/final_big.txt 
+dsd_load lib_all_big.dsd
+import_match_result ../abc_old/final_big.txt
+read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+dsd_save c.dsd
+dsd_ps -v c.dsd
+if -K 8
+read ../abc_old/parmys_vtr/bgm.parmys.blif ;st;ifraig;scorr;dc2;dch -f;
+import_match_result ../abc_old/final.txt 
+if -kv- K 8
+if -kv  -K 8
+mfs2
+if -kv -K 8
+read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;
+dsd_load lib_all_big.dsd 
+import_match_result ../abc_old/final_big.txt 
+sd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8 
+write_blif arm_core.blif
+minisat
+icut
+make
+write_hie ../abc_old/parmys_vtr/arm_core.parmys.blif arm_core.abc.blif
+write_blif tmp.blif
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8 
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/LU32PEEng.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8 
+write_hie ../abc_old/parmys_vtr/LU32PEEng.parmys.blif LU32PEEng.abc.blif
+mfs2 -h
+read LU32PEEng.abc.blif 
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+write_hie ../abc_old/parmys_vtr/arm_core.parmys.blif arm_core.abc.blif 
+read arm_core.abc.blif 
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/bgm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/bgm.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+write_hie ../abc_old/parmys_vtr/bgm.parmys.blif bgm.abc.blif
+mfs2
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/bgm.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8;mfs2
+dsd_load ../abc_old/lib_all_big.dsd;read ../abc_old/parmys_vtr/bgm.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8;mfs2
+cec arm_core.abc.blif arm_core.abc_flat.blif 
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8
+write_hie ../abc_old/parmys_vtr/arm_core.parmys.blif arm_core.abc.blif 
+read arm_core.abc_flat.blif
+read arm_core.abc_flat2.blif
+read arm_core.abc_flat.blif 
+read ../vtr-verilog-to-routing/vtr_flow/scripts/koios_prepack_big/attention_layer.abc.pre.blif 
+read arm_core.abc_flat2.blif 
+mfs2
+dsd_load lib_all_big.dsd;read ../abc_old/parmys_vtr/arm_core.parmys.blif ;st;ifraig;scorr;dc2;dch -f;if -kv -K 8;write_hie ../abc_old/parmys_vtr/arm_core.parmys.blif arm_core.abc.blif
+read arm_core.abc.blif 
+read ~/vtr-verilog-to-routing/vtr_flow/scripts/temp/arm_core.parmys.abc.blif 
+read /home/xfcao/vtr-verilog-to-routing/vtr_flow/scripts/temp/arm_core.parmys.abc.blif 
+source -s abc.rc
+read i10.aig 
+rw;ps
+b;ps
+st;ps
+ifraig;ps
+rwz'ps
+rwz;ps
+b -l;ps
+read ../abc_old/parmys_vtr/arm_core.parmys.blif 
+scorr -h
+lcorr 
+scorr
+lcorr -h
+rw;ps
+ifraig;ps
+fraig
+read i10.aig 
+ifraig
+ifraig -h
+fraig -h
+map -h
+amap -h
+read_lib -h
+gen -h
+&nf -h
+&put -h
+&get
+&get -h
+&fraig -h
+dsd_load lib_all.dsd 
+read ../abc_old/parmys_vtr/arm_core.parmys.blif 
+dsd_load lib_all.dsd
+dsd_load lib_all_big.dsd 
+read ../abc_old/parmys_vtr/arm_core.parmys.blif
+strash;ifraig;scorr;dc2;dch -f;if -k -K 8;mfs2
+read ../abc_old/parmys_koios/spmv.parmys.blif 
+read i10.aig 
+show
+read adder.blif 
+strash
+read_box -h
+read_box
+read_box ../alkaidT_arch_wo/yosys/cell_sim_arith.v
+read_box ../alkaidT_arch_wo/yosys/cell_sim.v
+read ../vtr-verilog-to-routing/vtr_flow/benchmarks/verilog/arm_core.v 
+read ../abc_old/parmys_koios/spmv.parmys.blif
+&if -h
+import_match_result
+import_match_result ../mr_plb8_neo.txt 
+dsd_save ../lib_all.dsd 
+&dsd_load
+&scorr
+&dsd
+&if -k -K 8
+dsd_load ../lib_all.dsd
+&if -k
+&read i10.aig 
+read i10.aig 
+dsd_load i10.aig 
+dsd_load ../lib_all.dsd 
+if -k -K 8
+dsd_load total.dsd 
+dsd_load lib_all.
+dsd_load lib_all.dsd 
+dsd_load tmp/lib_all.dsd 
+import_match_result tmp/MatchResult_Sep13_0232.txt 
+dsd_save dslut.dsd
+map -h
+write_blif /home/xfcao/i10.blif
+import_match_result /home/xfcao/MatchResult_Sep25_0355.txt 
+dsd_save /home/xfcao/dslut_2.dsd
+dsd_load /home/xfcao/dslut_2.dsd 
+write_blif /home/xfcao/i100.blif
+import_match_result /home/xfcao/MatchResult_Sep26_0245.txt 
+dsd_save /home/xfcao/dslut_1.dsd
+dsd_load /home/xfcao/dslut_1.dsd 
+write_blif /home/xfcao/i10.blif
+dsd_load /home/xfcao/dslut.dsd 
+write_blif /home/xfcao/i10.blif 
+read_xaig
+&read_xaig -h
+write_blif a.blif
+write_blif a.blif 
+if -K 6
+if -k -K 8
+write_blif ../i10.blif
+if -k 6
+if -h
+if -K 6 -L 6
+if -r -L 8 -K 6
+dsd_load ../dslut.dsd 
+if -k -K 6
+if -K 6
+if -K 6 -L 8
+if -K 6 -L 5
+dsd_ps -v > lib_all.txt
+import_match_result ../MatchResult_Nov13_0201.txt 
+dsd_save ../lib_ALM.dsd
+dsd_load ../lib_ALM.dsd 
+if -K 8 -k
+dsd_load lib_all_big.dsd 
+import_match_result all
+if -k -K 8
+if -K 8;ps
+import_match_result ../MatchResult_Nov13_1448.txt 
+read i10.aig 
+if -k -K 8;ps
+dsd_save ../lib_ALM.dsd
+dsd_load ../lib_ALM.dsd 
+&nf -h
+blut -h
+sopb -h
+sop -h
+dsd -h
+fx -h
+dsd_load ../dslut.dsd 
+if -K 8 -k
+resyn;resyn2;if
+if -K 6
+if -e -K 8
+if -h
+if -n -K 8
+dsd_save a.dsd
+dsd_ps -v
+rade i10.aig 
+dsd_load a.dsd 
+if -k -K 8
+read i10.aig 
+if -K 6;ps
+dsd_load lib_all_big.dsd 
+dsd_save lib_ALM.dsd
+dsd_load lib_ALM.dsd 
+import_match_results MatchResult_Sep16_1310.txt 
+import_match_result MatchResult_Sep16_1310.txt 
+dsd_save lib_ALM.dsd 
+read_blif b.blif 
+read b.blif 
+read EPFL/arithmetic/adder.aig 
+write_blif adder.blif
+read ../EPFL/arithmetic/hyp.aig 
+if -K 6
+write_blif hyp.blif
+if -a
+read ../EPFL/arithmetic/adder.aig 
+if -a -K 6
+dsd_load lib_all_big.dsd 
+dsd-load lib_all_big.dsd 
+source -s abc.rc
+dsd_load
