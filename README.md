@@ -1,6 +1,6 @@
 # FLAIC / ALM 实验复现指南
 
-本仓库包含 FLAIC 与 ALM 两种 FPGA 架构的 VTR 复现流程：VTR 源码、定制 ABC、四个 benchmark 网表目录，以及顶层一键脚本 `run_vtr_results.py`。
+本仓库包含 FLAIC 与 ALM 两种 FPGA 架构的 VTR 复现流程：VTR 源码、定制 ABC、四个 benchmark 网表目录，以及顶层脚本 `run_vtr_results.py`（VPR 一键复现）、`run_abc_results.py`（ABC 阶段复现）与 `collect_vtr_abc_stats.py`（结果汇总统计）。
 
 ## 1. 仓库结构
 
@@ -8,6 +8,7 @@
 flaic-repo/
 ├── run_vtr_results.py        # VPR 一键复现脚本（从任意目录运行均可）
 ├── run_abc_results.py        # Yosys/Parmys + ABC 阶段复现脚本
+├── collect_vtr_abc_stats.py  # 汇总 abc0.out / vpr*.out 到 Excel
 ├── benchmarks/verilog/       # 47 个基准的 Verilog 源码 + Koios include 头文件
 ├── vtr_FLAIC/                # VTR/MCNC 基准 + FLAIC 架构结果
 ├── vtr_ALM/                  # VTR/MCNC 基准 + ALM 架构结果
@@ -233,3 +234,20 @@ python3 run_vtr_results.py --skip-existing                # 断点续跑，跳�
 - 缺失 BLIF 或 XML 会立即报出完整路径；单次 VPR 失败会终止批量并**保留 `temp/`** 供检查。
 - 因为共用 `temp/`，不要同时启动多个实例；大规模跑建议配合 `--skip-existing` 分段执行。
 - 已验证：`--dry-run` 生成 376 条计划且输入 0 缺失；未编译 `vtr9.0/build/vpr/vpr` 时脚本会报 `missing built VPR binary` 并提示编译命令。
+
+## 7. 结果统计（ABC 的 nd/lev + VPR 的 CLB/Critical Path）
+
+`collect_vtr_abc_stats.py` 递归搜索目录中的 `abc0.out` 与 `vpr*.out`，汇总成一个 Excel 工作簿（依赖 `openpyxl`：`pip3 install openpyxl`）：
+
+```bash
+cd <flaic-repo>
+python3 collect_vtr_abc_stats.py \
+    --root <结果根目录> --dirs vtr_FLAIC vtr_ALM \
+    --out <结果根目录>/vtr_abc_vpr_stats.xlsx
+```
+
+- `--root` 默认 `~/vtr9.0/vtr_flow/scripts`；`--out` 默认同目录下的 `vtr_abc_vpr_stats.xlsx`；`--dirs` 可限定分组目录（如 `vtr_FLAIC vtr_ALM koios_FLAIC koios_ALM`），不传则扫描全部。
+- 提取字段：`abc0.out` 取**最后一条**同时含 `nd =` 与 `lev =` 的 `print_stats` 行（ABC 最终映射网络统计）；`vpr*.out` 取 `Netlist clb blocks` 与**最后一条** `Critical path: ... ns`（VPR 多次 routing 迭代时最后一条即 `Final critical path delay (least slack)`）。
+- 所有发现的 benchmark 都会列出；没有 `abc0.out` 时 `nd`/`lev` 留空，不跳过该行，也不影响 VPR 指标统计。
+- 工作簿含三张表：`Results`（group、benchmark、nd、lev + 各 `vpr*.out` 配置的 `netlist_clb` / `critical_path_ns`）、`GeoMean`（按 group × 配置求 nd/lev/CLB/CP 的几何平均）、`Missing`（缺失的日志文件清单）。
+- 已用 `vtr_FLAIC` / `vtr_ALM` 的 44 组结果验证（22 个基准 × 2 架构，4 种 VPR 配置，176 个 CLB/CP 数值与独立 CSV 统计完全一致）。
