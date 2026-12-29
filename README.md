@@ -33,7 +33,9 @@ cd <flaic-repo>/vtr9.0
 pip install -r requirements.txt
 ```
 
-主要依赖：`make`、`cmake`、`build-essential`、`pkg-config`、`bison`、`flex`、`python3-dev`、`python3-venv`、`libreadline-dev`、`clang`、`libboost-*-dev`、`zlib1g-dev` 等。
+脚本会安装 21 个系统包（`make`、`cmake`、`build-essential`、`pkg-config`、`bison`、`flex`、`python3-dev`、`python3-venv`、`libgtk-3-dev`、`libx11-dev`、`clang`、`libreadline-dev`、`gawk`、`tcl-dev`、`libffi-dev`、`git`、`graphviz`、`xdot`、`libboost-{system,python,filesystem}-dev`、`zlib1g-dev`）；Python 依赖为 `prettytable`、`lxml`、`psutil`、`pandas`、`numpy`、`scipy`、`click`、`black`、`pylint`、`orderedmultidict`。
+
+建议额外安装 `libeigen3-dev`（解析布局求解器）与 `libtbb-dev`（并行执行引擎），二者不是硬性必需，但可启用完整功能与加速。第三方库（Cap'n Proto、pugixml、tatum、libblifparse、libsdcparse 等）均随 `vtr9.0/libs/EXTERNAL/` 内嵌提供，不需要 `git submodule update`，也不需要在系统里安装 capnproto。
 
 ### 2.2 编译
 
@@ -60,7 +62,35 @@ make -j$(nproc)
 
 仓库 `vtr9.0/` 中的 VPR 与 `libarchfpga` 源码已包含 FLAIC 的定制改动（涉及 `vpr/src/base/`、`vpr/src/pack/`、`vpr/src/analytical_place/`、`libs/libarchfpga/src/`），直接编译即可得到实验所需的 `vpr`。
 
-`run_vtr_results.py` 首选 `<flaic-repo>/vtr9.0/vtr_flow/scripts/run_vtr_flow.py`（要求同树 `build/vpr/vpr` 已存在），架构 XML 也固定读取 `<flaic-repo>/vtr9.0/vtr_flow/scripts/`。因此**先在仓库内编译 VTR，再运行一键脚本**，整个复现即可在 `flaic-repo` 内闭环，不依赖仓库外的 VTR 安装。
+`run_vtr_results.py` 只使用 `<flaic-repo>/vtr9.0/vtr_flow/scripts/run_vtr_flow.py` 与 `<flaic-repo>/vtr9.0/build/vpr/vpr`，架构 XML 也固定读取 `<flaic-repo>/vtr9.0/vtr_flow/scripts/`。若 `vpr` 尚未编译，脚本会在实际运行前明确报出 `missing built VPR binary` 并给出编译命令。因此**先在仓库内编译 VTR，再运行一键脚本**，整个复现在 `flaic-repo` 内闭环。
+
+### 2.4 依赖自检、空间需求与编译排错
+
+在编译前可一键检查依赖是否齐全（无输出即全部已装）：
+
+```bash
+for p in make cmake build-essential pkg-config bison flex python3-dev python3-venv \
+         libgtk-3-dev libx11-dev clang libreadline-dev gawk tcl-dev libffi-dev git \
+         graphviz xdot libboost-system-dev libboost-python-dev libboost-filesystem-dev \
+         zlib1g-dev libeigen3-dev libtbb-dev; do
+  dpkg -s "$p" >/dev/null 2>&1 || echo "MISSING: $p"
+done
+python3 -c 'import prettytable, lxml, psutil, pandas, numpy, scipy, click, black, pylint, orderedmultidict; print("python deps OK")'
+```
+
+**当前虚拟机（Ubuntu 22.04 / gcc 11.4 / cmake 3.22 / Python 3.10）核对结果**：上述 apt 包与 Python 包全部已安装；Eigen3 3.4、TBB 2021.5、ZLIB 1.2.11、GTK3 3.24、X11 1.7.5 均可被 CMake / pkg-config 找到；Cap'n Proto 使用内嵌源码；`ortools` 只在 `VPR_ENABLE_NOC_SAT_ROUTING=ON` 时需要（默认 OFF）。**依赖层面可以直接编译成功**，同版本源码已在该环境验证可构建出 `vpr`。
+
+**空间需求（当前环境的实际限制）**：一次完整 `make` 的 `vtr9.0/build/` 约 **1.2 GB**，编译过程中还需额外临时空间；`abc/` 重新 `make` 的中间 `.o` 另需数百 MB。本机根分区当前仅剩约 **479 MB**（使用率 99%），因此目前**不要直接编译**，需先释放至少 2 GB 空间或挂载额外磁盘后再执行。
+
+| 常见报错 | 处理方式 |
+|---|---|
+| `Could NOT find Eigen3` / Analytic Placement 被禁用 | `sudo apt install libeigen3-dev` 后重新配置编译 |
+| ABC 报 `readline/readline.h: No such file` | `sudo apt install libreadline-dev`，或 `make ABC_USE_NO_READLINE=1` |
+| ABC pthread 链接失败 | `make ABC_USE_NO_PTHREADS=1` |
+| Cap'n Proto 相关头文件缺失 | 确认 `vtr9.0/libs/EXTERNAL/capnproto` 存在，或 `make CMAKE_PARAMS="-DVTR_ENABLE_CAPNPROTO=OFF"` |
+| `ortools` 找不到 | 默认不需要；若手动开启 `VPR_ENABLE_NOC_SAT_ROUTING`，改回 OFF 或安装 OR-Tools |
+| ABC 循环依赖检查失败 | 在 `abc/` 下 `find ./ -type f -exec touch "{}" \;` 后重新 `make` |
+| 运行时报 `missing built VPR binary` | 先在 `vtr9.0/` 执行 `make -j$(nproc) vpr` |
 
 ## 3. 编译 ABC
 
@@ -150,4 +180,4 @@ python3 run_vtr_results.py --skip-existing                # 断点续跑，跳�
 - 每次 VPR 调用显式指定 `-temp_dir <flaic-repo>/temp`，跑前清空、成功后移走 `vpr.out` 与 `report_timing.setup.rpt`，全部结束后删除 `temp/`。
 - 缺失 BLIF 或 XML 会立即报出完整路径；单次 VPR 失败会终止批量并**保留 `temp/`** 供检查。
 - 因为共用 `temp/`，不要同时启动多个实例；大规模跑建议配合 `--skip-existing` 分段执行。
-- 已验证：`--dry-run` 生成 376 条计划且输入 0 缺失；真实单跑 `vtr_FLAIC/ch_intrinsics`（pipe_auto）与 `vtr_ALM/diffeq2`（orig_300）均 `VPR succeeded` 并正常产出两份报告。
+- 已验证：`--dry-run` 生成 376 条计划且输入 0 缺失；未编译 `vtr9.0/build/vpr/vpr` 时脚本会报 `missing built VPR binary` 并提示编译命令。

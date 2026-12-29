@@ -20,8 +20,8 @@ For every benchmark, 8 VPR runs are performed (4 configurations x 2 architecture
                                                                  report_timing_auto.setup.rpt
 
 Usage:
-    python3 run_vtr_results.py                     # full reproduction (38 benchmarks x 8 = 304 runs)
-    python3 run_vtr_results.py --suite vtr         # only the 12 VTR benchmarks
+    python3 run_vtr_results.py                     # full reproduction (47 benchmarks x 8 = 376 runs)
+    python3 run_vtr_results.py --suite vtr         # only the 22 VTR benchmarks
     python3 run_vtr_results.py --benchmark spmv    # only one benchmark
     python3 run_vtr_results.py --skip-existing     # resume, skipping completed runs
     python3 run_vtr_results.py --dry-run           # print commands without running VPR
@@ -34,24 +34,15 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-SCRIPTS = REPO / "vtr9.0" / "vtr_flow" / "scripts"          # architecture XMLs live here
-FALLBACK_SCRIPTS = Path.home() / "vtr9.0" / "vtr_flow" / "scripts"
-
-def pick_flow():
-    """Use the repo's VTR flow if compiled, else fall back to ~/vtr9.0 (which has build/vpr/vpr)."""
-    for scripts in (SCRIPTS, FALLBACK_SCRIPTS):
-        flow = scripts / "run_vtr_flow.py"
-        vpr = scripts.parent.parent / "build" / "vpr" / "vpr"
-        if flow.is_file() and vpr.is_file():
-            return flow
-    raise FileNotFoundError("No VTR flow with a built vpr binary found "
-                            f"(checked {SCRIPTS} and {FALLBACK_SCRIPTS})")
-
-FLOW = pick_flow()
+SCRIPTS = REPO / "vtr9.0" / "vtr_flow" / "scripts"          # flow driver and architecture XMLs
+FLOW = SCRIPTS / "run_vtr_flow.py"
+VPR = REPO / "vtr9.0" / "build" / "vpr" / "vpr"
 TEMP = REPO / "temp"
 
-VTR_BENCHMARKS = [ "arm_core","bgm","blob_merge","boundtop","ch_intrinsics","diffeq1","diffeq2","LU32PEEng","LU64PEEng",
-   "LU8PEEng", "mcml", "mkDelayWorker32B", "mkPktMerge", "mkSMAdapter4B",
+VTR_BENCHMARKS = [
+    "arm_core", "bgm", "blob_merge", "boundtop", "ch_intrinsics",
+    "diffeq1", "diffeq2", "LU32PEEng", "LU64PEEng", "LU8PEEng",
+    "mcml", "mkDelayWorker32B", "mkPktMerge", "mkSMAdapter4B",
     "raygentop", "sha", "or1200", "spree",
     "stereovision0", "stereovision1", "stereovision2", "stereovision3",
 ]
@@ -124,6 +115,9 @@ def run_one(job, dry_run=False, skip_existing=False):
         raise FileNotFoundError(f"[{label}] missing architecture XML: {job['xml']}")
     if not FLOW.is_file():
         raise FileNotFoundError(f"missing VTR flow script: {FLOW}")
+    if not dry_run and not VPR.is_file():
+        raise FileNotFoundError(f"missing built VPR binary: {VPR} "
+                                "(build VTR first: cd vtr9.0 && make -j$(nproc))")
 
     cmd = [sys.executable, str(FLOW), str(job["blif"]), str(job["xml"]),
            "-start", "vpr", "-temp_dir", str(TEMP)]
