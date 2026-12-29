@@ -6,12 +6,16 @@
 
 ```
 flaic-repo/
-├── run_vtr_results.py        # 一键复现脚本（从任意目录运行均可）
+├── run_vtr_results.py        # VPR 一键复现脚本（从任意目录运行均可）
+├── run_abc_results.py        # Yosys/Parmys + ABC 阶段复现脚本
+├── benchmarks/verilog/       # 47 个基准的 Verilog 源码 + Koios include 头文件
 ├── vtr_FLAIC/                # VTR/MCNC 基准 + FLAIC 架构结果
 ├── vtr_ALM/                  # VTR/MCNC 基准 + ALM 架构结果
 ├── koios_FLAIC/              # Koios 基准 + FLAIC 架构结果
 ├── koios_ALM/                # Koios 基准 + ALM 架构结果
 ├── abc/                      # FLAIC 定制版 ABC 源码（带 Agdmap）
+│   ├── lib_all_big.dsd       # FLAIC 映射用 DSD 库
+│   └── lib_ALM.dsd           # ALM 映射用 DSD 库
 └── vtr9.0/                   # VTR 9.0 源码、架构 XML、flow 脚本
     └── vtr_flow/scripts/
         ├── run_vtr_flow.py
@@ -19,7 +23,7 @@ flaic-repo/
         └── {FLAIC,ALM,FLAIC_com,ALM_com}.xml
 ```
 
-所有路径在 `run_vtr_results.py` 中均按脚本所在目录解析，不依赖当前工作目录。
+所有路径在 `run_vtr_results.py` 与 `run_abc_results.py` 中均按脚本所在目录解析，不依赖当前工作目录。
 
 ## 2. 编译 VTR（在仓库内）
 
@@ -94,7 +98,7 @@ python3 -c 'import prettytable, lxml, psutil, pandas, numpy, scipy, click, black
 
 ## 3. 编译 ABC
 
-仓库顶层 `abc/` 附带 `lib_ALM.dsd` 库文件，用于生成/优化 ALM 与 FLAIC 网表。
+仓库顶层 `abc/` 附带两个预计算的 DSD 映射库：`lib_all_big.dsd`（FLAIC）与 `lib_ALM.dsd`（ALM），用于 `dsd_load` + `if -k -K 8` 的映射流程。
 
 ```bash
 cd <flaic-repo>/abc
@@ -112,9 +116,9 @@ make ABC_USE_NO_READLINE=1       # 缺少 readline 时
 make ABC_USE_NO_PTHREADS=1       # 缺少 pthread 时
 ```
 
-`abc/abc` 二进制已在 `.gitignore` 中排除，不进版本库；源码和 `lib_ALM.dsd` 在仓库中。
+`abc/abc` 二进制已在 `.gitignore` 中排除，不进版本库；源码与两个 `.dsd` 库均在仓库中。
 
-**与一键复现的关系**：`run_vtr_results.py` 使用 `-start vpr` 跳过 ODIN/PARMYS/ABC 综合阶段，直接以现成 `.abc.blif` / `.abc_pipe.blif` 启动 VPR，因此**只跑复现实验不需要编译 ABC**。只有需要重新从 Verilog 综合出 BLIF 时才需要上述 ABC（以及 VTR 内嵌的 `build/abc/abc`）。
+**与一键复现的关系**：`run_vtr_results.py` 使用 `-start vpr` 跳过 ODIN/PARMYS/ABC 综合阶段，直接以现成 `.abc.blif` / `.abc_pipe.blif` 启动 VPR，因此**只跑 VPR 复现实验不需要编译 ABC**。若要按第 5 节从 Verilog 重新生成 `.parmys.blif` / `.abc.blif`，则需要 `abc/abc` 与编译后的 `vtr9.0/build/bin/yosys`。
 
 ## 4. 四个 benchmark 目录装的是什么
 
@@ -148,7 +152,55 @@ VTR 基准列表：`arm_core`、`bgm`、`blob_merge`、`boundtop`、`ch_intrinsi
 
 `koios_FLAIC/dla_like.large/` 与 `koios_ALM/dla_like.large/` 各有 2 个 BLIF（约 115–137 MB），超过 GitHub 单文件 100 MB 上限，已在 `.gitignore` 中排除，**仅保留在虚拟机本地**。当前 `KOIOS_BENCHMARKS` 列表默认不含 `dla_like.large`（25 个 Koios 基准）；若需跑它，把 `"dla_like.large"` 加回 `KOIOS_BENCHMARKS` 即可，文件已齐全。
 
-## 5. 一键执行
+## 5. 复现 ABC 阶段（Yosys/Parmys + ABC 映射）
+
+`run_abc_results.py` 负责从 Verilog 源码出发，复现 `.parmys.blif`、ABC 映射与 `.abc_pipe.blif` 三个环节，共 47 × 2 = 94 个任务。每个 `<suite>_<arch>/<bench>/` 目录最终保留：`.parmys.blif`（Parmys 输入）、`abc0.out`（ABC 日志）、`<bench>.abc.blif`（非流水映射结果）、`<bench>.abc_pipe.blif`（供 VPR 使用的流水版）。
+
+1. **Yosys/Parmys 阶段**：调用 VTR flow，只跑 parmys（`yosys` 前端）：
+   ```bash
+   run_vtr_flow.py <bench>.v <FLAIC.xml|ALM.xml> -start parmys -end parmys \
+                   [-include benchmarks/verilog/koios/hard_block_include.v] \
+                   -temp_dir <flaic-repo>/temp_abc/<suite>/<arch>/<bench>
+   ```
+   产出写入 `<suite>_<arch>/<bench>/<bench>.parmys.blif`。Koios 基准需要 `-include hard_block_include.v` 以启用 `complex_dsp` 与 `hard_mem` 宏（否则不会生成硬核 RAM/DSP 子模块）；VTR/MCNC 基准不需要。parmys 输出与架构无关，FLAIC/ALM 两份相同；已存在的 `.parmys.blif` 默认直接复用，加 `--force-parmys` 才重新生成。
+
+2. **ABC 阶段**：VTR 的实际 ABC 环节在 `vtr9.0/vtr_flow/scripts/python_libs/vtr/abc/abc.py`，其中默认脚本为 `strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -K 6 -v; mfs2 -v; write_hie ...`，`dsd_load` 一行原本是注释掉的。本脚本在内存中对该文件打补丁（**不修改仓库里被跟踪的 `abc.py`**），两套架构分别插入开头的 DSD 库并把映射命令改为 `if -k -K 8 -v`：
+
+   | 架构 | 前置 DSD 库 | 映射命令 |
+   | --- | --- | --- |
+   | FLAIC | `dsd_load <flaic-repo>/abc/lib_all_big.dsd` | `if -k -K 8 -v` |
+   | ALM   | `dsd_load <flaic-repo>/abc/lib_ALM.dsd` | `if -k -K 8 -v` |
+
+   随后通过 VTR 的 `vtr.run(start=VtrStage.ABC, end=VtrStage.ABC)` 执行完整的时钟黑盒化/恢复流程（`blackbox_latches.pl`、`restore_multiclock_latch.pl`）。ABC 临时目录里只保留日志 `abc0.out` 与映射结果 `<bench>.abc.blif`，拷入 `<suite>_<arch>/<bench>/`，其余中间文件随 `temp_abc/` 一并清理。`vtr.paths` 原本指向 `<vtr9.0>/abc/abc`，脚本会自动重定向到仓库顶层的 `abc/abc` 与 `abc/abc.rc`。
+
+   如需查看/手工使用补丁后的两份 `abc.py`，运行 `--dump-abc-scripts <DIR>`。
+
+3. **流水化阶段（供 VPR 使用）**：紧接着调用 `vtr9.0/vtr_flow/scripts/blif_pipe.py --src <bench>.abc.blif --out <bench>.abc_pipe.blif`，在同一目录生成流水版 `<bench>.abc_pipe.blif`，与非流水版 `<bench>.abc.blif` 一一对应（与现有四个目录中的文件命名完全一致，可直接交给 `run_vtr_results.py` 跑 VPR）。
+
+### 执行方式
+
+```bash
+cd <flaic-repo>
+python3 run_abc_results.py                       # 全部 94 个任务
+python3 run_abc_results.py --suite vtr           # 只跑 VTR 基准（已有 .parmys.blif）
+python3 run_abc_results.py --benchmark spmv      # 只跑 spmv（两种架构）
+python3 run_abc_results.py --skip-existing       # 跳过已有 .abc.blif + abc0.out + .abc_pipe.blif
+python3 run_abc_results.py --check               # 依赖检查
+python3 run_abc_results.py --dry-run             # 打印计划
+python3 run_abc_results.py --self-test           # 校验两套补丁后的 ABC 命令串
+python3 run_abc_results.py --dump-abc-scripts /tmp/abc_scripts
+```
+
+`--lut-k` 可改映射 LUT 数（默认 8），`--alm-k` 可单独覆盖 ALM 的 K 值。运行使用 `<flaic-repo>/temp_abc/` 作为临时目录，成功后自动清理，失败则保留现场。
+
+### 依赖与验证结果
+
+- 已有 `.parmys.blif` 的 22 个 VTR 基准可直接跑 ABC（只需 `abc/abc` 和两个 `.dsd`）；要从 Verilog 重新生成 `.parmys.blif`，还需编译 `vtr9.0/build/bin/yosys`（第 2 节）。
+- `--check`：94 个任务的 Verilog 源码、include 头文件、XML、DSD、ABC 全部就位，仅缺尚未编译的 `yosys`。
+- 真实单跑 `ch_intrinsics`（FLAIC，`lib_all_big.dsd` + `if -k -K 8 -v`）产出与仓库已有 `vtr_FLAIC/ch_intrinsics/ch_intrinsics.abc.blif` **逐行完全一致**（722 行）；ALM 版用 `lib_ALM.dsd` 映射出的 LUT 分布与现有文件接近但不逐行相同（DSD 库版本差异，可用 `--alm-k` 调整）。
+- 生成 `.abc.blif` 后自动调用 `blif_pipe.py`，在同目录产出流水版 `.abc_pipe.blif`；`abc0.out` 为 ABC 原始日志。
+
+## 6. 一键执行 VPR
 
 ```bash
 cd <flaic-repo>

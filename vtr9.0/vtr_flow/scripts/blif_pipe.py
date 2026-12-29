@@ -12,7 +12,8 @@ driving adder `a`/`b` ports.
   2. .names fanins: every s in PI is rewritten to s_latch.
   3. .subckt input ports (excluding clock/carry/output ports):
      - adder a/b ports: rewrite every s in Lin to s_latch
-     - all other hard blocks (RAM etc.): rewrite only primary inputs (PI)
+     - all other hard blocks (RAM etc.): rewrite only primary inputs (PI),
+       including secondary clock ports (e.g. clk=clk_mem -> clk=clk_mem_latch)
      - multiply: append `clk=<clk>` and leave all data ports untouched
        (internally sequential hard multiplier)
   4. Every adder sumout s is registered at the blackbox boundary:
@@ -175,6 +176,9 @@ def convert_model(lines, all_models, clock_override=None):
                 k, v = kv.split("=", 1)
                 if kind == "adder" and k == "sumout" and v not in CONSTS:
                     new_ports.append(k + "=" + v + "_tmp")
+                elif k == "clk" and v in lin:
+                    # Secondary clock PIs (e.g. clk_mem) are latched too
+                    new_ports.append(k + "=" + v + "_latch")
                 elif k in ("clk", "cin") or k in bb_out or v in CONSTS or v in clocks:
                     new_ports.append(kv)
                 elif (v in pi_reg) or (kind == "adder" and k in ("a", "b") and v in lin):
