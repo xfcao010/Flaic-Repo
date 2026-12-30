@@ -1,0 +1,136 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mkDelayWorker32B.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mkDelayWorker32B.parmys.blif 0_mkDelayWorker32B.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mkDelayWorker32B.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mkDelayWorker32B.parmys.blif 0_mkDelayWorker32B.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Hierarchy reader converted 2105 instances of blackboxes.
+elapse: 0.57 seconds, total: 0.57 seconds
+ 
+Circuit Info 
+========== 
+[1;37mmkDelayWorker32B              :[0m i/o = 4721/ 3086  lat = 2151  nd = 20230  edge =  44567  cube = 31491  lev = 31
+Total latches =  2151. Init0 = 2151. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.00 seconds, total: 0.57 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 0.57 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 1611. Mem = 4.54 MB.  Classes: Beg = 1971. End = 1512.
+Proof = 2970. Counter-example = 1598. Fail = 0. FailReal = 0. Zero = 2397.
+Final = 20450. Miter = 24126. Total = 25120. Mux = 0. (Exor = 0.) SatVars = 13450.
+starts        :             1608
+conflicts     :              254
+decisions     :          2727525
+propagations  :         11866160
+AIG simulation   =     1.18 sec
+AIG traversal    =     0.00 sec
+SAT solving      =     0.86 sec
+    Unsat        =     0.04 sec
+    Sat          =     0.81 sec
+    Fail         =     0.00 sec
+Class refining   =     0.25 sec
+TOTAL RUNTIME    =     2.64 sec
+Allocated 0.99 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.00 sec
+Collecting candidate equivalence classes.        Time =     0.00 sec
+Simulation of 4 frames with 2 words ( 4 rounds). Time =     0.01 sec
+Before BMC: Equiv classes: Const1 = 15913. Class =   813. Lit = 21054.
+After  BMC: Equiv classes: Const1 = 15710. Class =   815. Lit = 20830.
+  0 : C =  15562. Cl =    846. LR =  2143. NR =  1935. F =    0. - T =     0.03 sec
+  1 : C =  15562. Cl =    846. LR =  2108. NR =  1855. F =    0. - T =     0.00 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 1.49 MB.
+AIG       : PI = 4721. PO = 3086. Latch = 2151. Node = 20450.  Ave SAT vars = 0.
+SAT calls : Proof = 3. Cex = 227. Fail = 0. Lits proved = 20781.
+SAT solver: Vars max = 2399. Calls max = 34. Recycles = 0. Sim rounds = 0.
+NBeg = 20450. NEnd = 1384. (Gain =  93.23 %).  RBeg = 2151. REnd = 34. (Gain =  98.42 %).
+BMC         =     0.18 sec ( 84.65 %)
+Spec reduce =     0.00 sec (  0.85 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =     0.19 sec ( 89.31 %)
+SAT solving =     0.01 sec (  3.76 %)
+  unsat     =     0.00 sec (  0.02 %)
+  sat       =     0.01 sec (  3.75 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =    -0.17 sec (-78.58 %)
+TOTAL       =     0.22 sec (100.00 %)
+Starting:  mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1384  lev =  16
+Rewrite:   mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1384  lev =  16
+Refactor:  mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  16
+Balance:   mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  11
+Rewrite:   mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  11
+RewriteZ:  mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  12
+RefactorZ: mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  13
+RewriteZ:  mkDelayWorker32B : pi =  4721  po =  3086  lat =    34  and =    1383  lev =  13
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node =    1544.  Ch =    52.  Total mem =    2.16 MB. Peak cut mem =    0.01 MB.
+nLimit 0
+Area = 479.000000
+P:  Del =    5.00.  Ar =     479.0.  Edge =     1867.  Cut =    14805.  T =     0.00 sec
+Area = 477.000000
+P:  Del =    5.00.  Ar =     477.0.  Edge =     1865.  Cut =    12951.  T =     0.00 sec
+Area = 473.000000
+P:  Del =    5.00.  Ar =     473.0.  Edge =     1861.  Cut =    10566.  T =     0.00 sec
+Area = 473.000000
+F:  Del =    5.00.  Ar =     473.0.  Edge =     1861.  Cut =     5347.  T =     0.00 sec
+Area = 473.000000
+A:  Del =    5.00.  Ar =     473.0.  Edge =     1851.  Cut =     5672.  T =     0.00 sec
+Area = 473.000000
+A:  Del =    5.00.  Ar =     473.0.  Edge =     1851.  Cut =     5672.  T =     0.00 sec
+Total time =     0.01 sec
+consruct node begin
+consruct node end
+Duplicated 346 gates to decouple the CO drivers.
+Unique truth tables = 63   Memory = 0.22 MB   Time =     0.00 sec
+Useless cuts  7  =      7350  (out of      7350)  (100.00 %)
+Useless cuts  8  =      7152  (out of      7152)  (100.00 %)
+Useless cuts all =     14502  (out of     49729)  ( 29.16 %)
+Performing MFS with 4755 PIs, 3120 POs, 2188 nodes (2188 flexible, 0 fixed, 0 empty).
+Nodes = 2188. Try = 2188. Resub = 0. Div = 11009 (ave = 5). SAT calls = 5398. Timeouts = 0. MaxDivs = 5.
+Attempts :   Remove      0 out of   2174 (  0.00 %)   Resub       0 out of    414 (  0.00 %)   
+Reduction:   Nodes       0 out of    819 (  0.00 %)   Edges       0 out of   2197 (  0.00 %)   
+Win =     0.00 sec (  4.07 %)
+Div =     0.00 sec (  1.75 %)
+Cnf =     0.00 sec ( 21.73 %)
+Sat =     0.01 sec ( 65.24 %)
+Oth =     0.00 sec (  7.20 %)
+ALL =     0.01 sec (100.00 %)
+[1;37mmkDelayWorker32B              :[0m i/o = 4721/ 3086  lat =   34  nd =  2188  edge =   2197  cube =   824  lev = 5
+elapse: 3.11 seconds, total: 3.68 seconds
+ 
+Output Netlist 
+============== 
+Hierarchy writer reintroduced 2105 instances of bbbbbblackboxes.
+elapse: 0.29 seconds, total: 3.97 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mkDelayWorker32B.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mkDelayWorker32B.parmys.blif 0_mkDelayWorker32B.raw.abc.blif; time;"
+	User time (seconds): 3.85
+	System time (seconds): 0.14
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 167784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 48026
+	Voluntary context switches: 1
+	Involuntary context switches: 27
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

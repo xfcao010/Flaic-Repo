@@ -1,0 +1,1387 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/build/vpr/vpr ALM_com.xml diffeq1.abc --circuit_file diffeq1.abc.pre-vpr.blif
+VPR FPGA Placement and Routing.
+Version: 9.0.0-dev+v8.0.0-11943-g8cb20aa52-dirty
+Revision: v8.0.0-11943-g8cb20aa52-dirty
+Compiled: 2025-09-11T18:48:25
+Compiler: GNU 11.4.0 on Linux-6.8.0-79-generic x86_64
+Build Info: release IPO VTR_ASSERT_LEVEL=2
+
+University of Toronto
+verilogtorouting.org
+vtr-users@googlegroups.com
+This is free open source code under MIT license.
+
+VPR was run with the following command-line:
+/home/xfcao/vtr9.0/build/vpr/vpr ALM_com.xml diffeq1.abc --circuit_file diffeq1.abc.pre-vpr.blif
+
+Using up to 1 parallel worker(s)
+
+Architecture file: ALM_com.xml
+Circuit name: diffeq1.abc
+
+# Loading Architecture Description
+# Loading Architecture Description took 0.01 seconds (max_rss 17.8 MiB, delta_rss +2.2 MiB)
+
+Timing analysis: ON
+Circuit netlist file: diffeq1.abc.net
+Circuit placement file: diffeq1.abc.place
+Circuit routing file: diffeq1.abc.route
+Circuit SDC file: diffeq1.abc.sdc
+Vpr floorplanning constraints file: not specified
+
+Packer: ENABLED
+Placer: ENABLED
+Analytical Placer: DISABLED
+Router: ENABLED
+Analysis: ENABLED
+
+VPR was run with the following options:
+
+NetlistOpts.absorb_buffer_luts            : true
+NetlistOpts.sweep_dangling_primary_ios    : true
+NetlistOpts.sweep_dangling_nets           : true
+NetlistOpts.sweep_dangling_blocks         : true
+NetlistOpts.sweep_constant_primary_outputs: false
+NetlistOpts.netlist_verbosity             : 1
+NetlistOpts.const_gen_inference           : COMB_SEQ
+
+PackerOpts.allow_unrelated_clustering: auto
+PackerOpts.alpha_clustering: 0.750000
+PackerOpts.beta_clustering: 0.900000
+PackerOpts.cluster_seed_type: BLEND2
+PackerOpts.connection_driven: true
+PackerOpts.global_clocks: true
+PackerOpts.inter_cluster_net_delay: 1.000000
+PackerOpts.timing_driven: true
+PackerOpts.target_external_pin_util: auto
+
+PlacerOpts.place_freq: PLACE_ONCE
+PlacerOpts.place_algorithm: CRITICALITY_TIMING_PLACE
+PlacerOpts.pad_loc_type: FREE
+PlacerOpts.constraints_file: No constraints file given
+PlacerOpts.place_chan_width: 100
+PlacerOpts.inner_loop_recompute_divider: 0
+PlacerOpts.recompute_crit_iter: 1
+PlacerOpts.timing_tradeoff: 0.500000
+PlacerOpts.td_place_exp_first: 1.000000
+PlacerOpts.td_place_exp_last: 8.000000
+PlacerOpts.delay_offset: 0.000000
+PlacerOpts.delay_ramp_delta_threshold: -1
+PlacerOpts.delay_ramp_slope: 0.000000
+PlacerOpts.tsu_rel_margin: 1.000000
+PlacerOpts.tsu_abs_margin: 0.000000
+PlacerOpts.post_place_timing_report_file: 
+PlacerOpts.allowed_tiles_for_delay_model: 
+PlacerOpts.delay_model_reducer: MIN
+PlacerOpts.delay_model_type: SIMPLE
+PlacerOpts.rlim_escape_fraction: 0.000000
+PlacerOpts.move_stats_file: 
+PlacerOpts.placement_saves_per_temperature: 0
+PlacerOpts.effort_scaling: CIRCUIT
+PlacerOpts.place_delta_delay_matrix_calculation_method: ASTAR_ROUTE
+PlaceOpts.seed: 1
+AnnealSched.type: AUTO_SCHED
+AnnealSched.inner_num: 0.500000
+
+RouterOpts.route_type: DETAILED
+RouterOpts.flat_routing: false
+RouterOpts.choke_points: on
+RouterOpts.router_algorithm: TIMING_DRIVEN
+RouterOpts.base_cost_type: DELAY_NORMALIZED_LENGTH
+RouterOpts.fixed_channel_width: NO_FIXED_CHANNEL_WIDTH
+RouterOpts.check_route: FULL
+RouterOpts.acc_fac: 1.000000
+RouterOpts.bb_factor: 3
+RouterOpts.bend_cost: 0.000000
+RouterOpts.first_iter_pres_fac: 0.000000
+RouterOpts.initial_pres_fac: 0.500000
+RouterOpts.pres_fac_mult: 1.300000
+RouterOpts.max_pres_fac: 1000.000000
+RouterOpts.max_router_iterations: 50
+RouterOpts.min_incremental_reroute_fanout: 16
+RouterOpts.do_check_rr_graph: true
+RouterOpts.verify_binary_search: false
+RouterOpts.min_channel_width_hint: 0
+RouterOpts.read_rr_edge_metadata: false
+RouterOpts.exit_after_first_routing_iteration: false
+RouterOpts.astar_fac: 1.200000
+RouterOpts.astar_offset: 0.000000
+RouterOpts.router_profiler_astar_fac: 1.200000
+RouterOpts.criticality_exp: 1.000000
+RouterOpts.max_criticality: 0.990000
+RouterOpts.init_wirelength_abort_threshold: 0.850000
+RouterOpts.incr_reroute_delay_ripup: AUTO
+RouterOpts.save_routing_per_iteration: false
+RouterOpts.congested_routing_iteration_threshold_frac: 1.000000
+RouterOpts.high_fanout_threshold: 64
+RouterOpts.router_debug_net: -2
+RouterOpts.router_debug_sink_rr: -2
+RouterOpts.router_debug_iteration: -2
+RouterOpts.max_convergence_count: 1
+RouterOpts.reconvergence_cpd_threshold: 0.990000
+RouterOpts.update_lower_bound_delays: true
+RouterOpts.first_iteration_timing_report_file: 
+RouterOpts.route_bb_update: DYNAMIC
+RouterOpts.lookahead_type: MAP
+RouterOpts.initial_timing: LOOKAHEAD
+RouterOpts.router_heap: FOUR_ARY_HEAP
+RouterOpts.routing_failure_predictor = SAFE
+RouterOpts.routing_budgets_algorithm = DISABLE
+
+AnalysisOpts.gen_post_synthesis_netlist: false
+AnalysisOpts.timing_report_npaths: 100
+AnalysisOpts.timing_report_skew: false
+AnalysisOpts.echo_dot_timing_graph_node: -1
+AnalysisOpts.timing_report_detail: NETLIST
+AnalysisOpts.post_synth_netlist_unconn_input_handling: UNCONNECTED
+AnalysisOpts.post_synth_netlist_unconn_output_handling: UNCONNECTED
+
+# Building complex block graph
+Warning 1: io[0].clock[0] unconnected pin in architecture.
+Warning 2: clb[0].O[19] unconnected pin in architecture.
+Warning 3: clb[0].O[39] unconnected pin in architecture.
+Warning 4: lab[0].O[9] unconnected pin in architecture.
+Warning 5: lab[0].O[19] unconnected pin in architecture.
+Warning 6: lab[0].O[29] unconnected pin in architecture.
+Warning 7: lab[0].O[39] unconnected pin in architecture.
+# Building complex block graph took 0.04 seconds (max_rss 22.8 MiB, delta_rss +4.9 MiB)
+Circuit file: diffeq1.abc.pre-vpr.blif
+# Load circuit
+Found constant-one generator 'vcc'
+Found constant-zero generator 'gnd'
+Found constant-zero generator 'unconn'
+# Load circuit took 0.01 seconds (max_rss 25.2 MiB, delta_rss +2.2 MiB)
+# Clean circuit
+Absorbed 0 LUT buffers
+Inferred    0 additional primitive pins as constant generators since they have no combinationally connected inputs
+Inferred   24 additional primitive pins as constant generators due to constant inputs
+Inferred    0 additional primitive pins as constant generators since they have no combinationally connected inputs
+Inferred    0 additional primitive pins as constant generators due to constant inputs
+Swept input(s)      : 0
+Swept output(s)     : 0 (0 dangling, 0 constant)
+Swept net(s)        : 532
+Swept block(s)      : 0
+Constant Pins Marked: 24
+# Clean circuit took 0.00 seconds (max_rss 25.2 MiB, delta_rss +0.0 MiB)
+# Compress circuit
+# Compress circuit took 0.00 seconds (max_rss 25.2 MiB, delta_rss +0.0 MiB)
+# Verify circuit
+# Verify circuit took 0.00 seconds (max_rss 25.2 MiB, delta_rss +0.0 MiB)
+Circuit Statistics:
+  Blocks: 948
+    .input  :     162
+    .latch  :     193
+    .names  :     304
+        0-LUT:       2
+        1-LUT:      64
+        2-LUT:       3
+        4-LUT:     123
+        5-LUT:       4
+        6-LUT:     108
+    .output :      96
+    adder   :     180
+    multiply:      13
+  Nets  : 1189
+    Avg Fanout:     2.2
+    Max Fanout:   193.0
+    Min Fanout:     1.0
+  Netlist Clocks: 1
+# Build Timing Graph
+  Timing Graph Nodes: 3851
+  Timing Graph Edges: 13162
+  Timing Graph Levels: 80
+# Build Timing Graph took 0.00 seconds (max_rss 26.4 MiB, delta_rss +1.2 MiB)
+Netlist contains 1 clocks
+  Netlist Clock 'clk' Fanout: 193 pins (5.0%), 193 blocks (20.4%)
+# Load Timing Constraints
+
+SDC file 'diffeq1.abc.sdc' not found
+Setting default timing constraints:
+   * constrain all primay inputs and primary outputs on netlist clock 'clk'
+   * optimize netlist clock to run as fast as possible
+Timing constraints created 1 clocks
+  Constrained Clock 'clk' Source: 'clk.inpad[0]'
+
+# Load Timing Constraints took 0.00 seconds (max_rss 26.4 MiB, delta_rss +0.0 MiB)
+# Packing
+Begin packing 'diffeq1.abc.pre-vpr.blif'.
+
+After removing unused inputs...
+	total blocks: 948, total nets: 1189, total inputs: 162, total outputs: 96
+Begin prepacking.
+
+There is one chain in this architecture called "chain" with the following starting points:
+	clb[0]/lab[0]/fle[0]/ble5[0]/arithmetic[0]/adder[0].cin[0]
+
+0 attraction groups were created during prepacking.
+Finish prepacking.
+Using inter-cluster delay: 2.1996e-09
+Packing with pin utilization targets: io:1,1 clb:0.8,0.6 mult_27:1,1 memory:1,1
+Packing with high fanout thresholds: io:128 clb:32 mult_27:128 memory:128
+Starting Clustering - Clustering Progress: 
+-------------------   --------------------------   ---------
+Molecules processed   Number of clusters created   FPGA size
+-------------------   --------------------------   ---------
+    36/591       6%                            2     4 x 4     
+    59/591       9%                            8     8 x 8     
+    83/591      14%                           11     8 x 8     
+   115/591      19%                           24    16 x 16    
+   140/591      23%                           26    16 x 16    
+   163/591      27%                           28    16 x 16    
+   186/591      31%                           30    16 x 16    
+   209/591      35%                           32    16 x 16    
+   236/591      39%                           34    16 x 16    
+   260/591      43%                           36    16 x 16    
+   284/591      48%                           38    16 x 16    
+   307/591      51%                           40    16 x 16    
+   333/591      56%                           43    16 x 16    
+   356/591      60%                           66    16 x 16    
+   379/591      64%                           89    16 x 16    
+   402/591      68%                          112    16 x 16    
+   425/591      71%                          135    16 x 16    
+   448/591      75%                          158    16 x 16    
+   471/591      79%                          181    16 x 16    
+   494/591      83%                          204    16 x 16    
+   517/591      87%                          227    16 x 16    
+   540/591      91%                          250    16 x 16    
+   563/591      95%                          273    16 x 16    
+   586/591      99%                          296    16 x 16    
+   591/591     100%                          301    16 x 16    
+
+Logic Element (fle) detailed count:
+  Total number of Logic Elements used : 265
+  LEs used for logic and registers    : 151
+  LEs used for logic only             : 114
+  LEs used for registers only         : 0
+
+Incr Slack updates 1 in 2.7594e-05 sec
+Full Max Req/Worst Slack updates 1 in 1.1875e-05 sec
+Incr Max Req/Worst Slack updates 0 in 0 sec
+Incr Criticality updates 0 in 0 sec
+Full Criticality updates 1 in 5.4552e-05 sec
+FPGA sized to 16 x 16 (auto)
+Device Utilization: 0.34 (target 1.00)
+	Block Utilization: 0.58 Type: io
+	Block Utilization: 0.22 Type: clb
+	Block Utilization: 0.86 Type: mult_27
+
+Start the iterative improvement process
+the iterative improvement process is done
+Final Clustering Statistics: 
+----------   --------   ------------------------------------   --------------------------
+Block Type   # Blocks   Avg. # of input clocks and pins used   Avg. # of output pins used
+----------   --------   ------------------------------------   --------------------------
+     EMPTY          0                                      0                            0   
+        io        258                               0.372093                     0.627907   
+       clb         31                                25.4516                      12.0968   
+   mult_27         12                                   35.5                      16.1667   
+    memory          0                                      0                            0   
+Absorbed logical nets 458 out of 1189 nets, 731 nets not absorbed.
+
+Netlist conversion complete.
+
+# Packing took 0.27 seconds (max_rss 30.1 MiB, delta_rss +3.2 MiB)
+# Load packing
+Begin loading packed FPGA netlist file.
+Netlist generated from file 'diffeq1.abc.net'.
+Detected 2 constant generators (to see names run with higher pack verbosity)
+Finished loading packed FPGA netlist file (took 0.065203 seconds).
+Warning 8: Treated 2 constant nets as global which will not be routed (to see net names increase packer verbosity).
+Warning 9: Netlist contains 24 global net to non-global architecture pin connections
+Completed clustering consistency check successfully.
+Cluster level netlist and block usage statistics
+Netlist num_nets: 731
+Netlist num_blocks: 301
+Netlist EMPTY blocks: 0.
+Netlist io blocks: 258.
+Netlist clb blocks: 31.
+Netlist mult_27 blocks: 12.
+Netlist memory blocks: 0.
+Netlist inputs pins: 162
+Netlist output pins: 96
+
+Pb types usage...
+  io                   : 258
+   inpad               : 162
+   outpad              : 96
+  clb                  : 31
+   lab                 : 31
+    fle                : 265
+     ble5              : 312
+      flut5            : 132
+       lut5            : 132
+        lut            : 132
+       ff              : 97
+      arithmetic       : 180
+       lut4            : 64
+        lut            : 64
+       adder           : 180
+     ble6              : 108
+      lut6             : 108
+       lut             : 108
+      ff               : 96
+  mult_27              : 12
+   two_mult_18x19      : 2
+    mult_18x19         : 2
+   one_mult_27x27      : 11
+    mult_27x27         : 11
+
+# Load packing took 0.12 seconds (max_rss 69.6 MiB, delta_rss +39.5 MiB)
+# Create Device
+## Build Device Grid
+FPGA sized to 16 x 16: 256 grid tiles (auto)
+
+Resource usage...
+	Netlist
+		258	blocks of type: io
+	Architecture
+		448	blocks of type: io
+	Netlist
+		31	blocks of type: clb
+	Architecture
+		140	blocks of type: clb
+	Netlist
+		12	blocks of type: mult_27
+	Architecture
+		14	blocks of type: mult_27
+	Netlist
+		0	blocks of type: memory
+	Architecture
+		6	blocks of type: memory
+
+Device Utilization: 0.34 (target 1.00)
+	Physical Tile io:
+	Block Utilization: 0.58 Logical Block: io
+	Physical Tile clb:
+	Block Utilization: 0.22 Logical Block: clb
+	Physical Tile mult_27:
+	Block Utilization: 0.86 Logical Block: mult_27
+	Physical Tile memory:
+	Block Utilization: 0.00 Logical Block: memory
+
+FPGA size limited by block type(s): mult_27
+
+## Build Device Grid took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Build routing resource graph
+## Build routing resource graph took 0.15 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 41840
+  RR Graph Edges: 329477
+# Create Device took 0.16 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+
+# Computing router lookahead map
+## Computing wire lookahead
+## Computing wire lookahead took 0.05 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing src/opin lookahead
+Warning 10: Found no more sample locations for SOURCE in io
+Warning 11: Found no more sample locations for OPIN in io
+Warning 12: Found no more sample locations for SOURCE in clb
+Warning 13: Found no more sample locations for OPIN in clb
+Warning 14: Found no more sample locations for SOURCE in mult_27
+Warning 15: Found no more sample locations for OPIN in mult_27
+Warning 16: Found no more sample locations for SOURCE in memory
+Warning 17: Found no more sample locations for OPIN in memory
+## Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+# Computing router lookahead map took 0.05 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+# Computing placement delta delay look-up
+## Build routing resource graph
+## Build routing resource graph took 0.13 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 41332
+  RR Graph Edges: 316368
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.04 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 18: Found no more sample locations for SOURCE in io
+Warning 19: Found no more sample locations for OPIN in io
+Warning 20: Found no more sample locations for SOURCE in clb
+Warning 21: Found no more sample locations for OPIN in clb
+Warning 22: Found no more sample locations for SOURCE in mult_27
+Warning 23: Found no more sample locations for OPIN in mult_27
+Warning 24: Found no more sample locations for SOURCE in memory
+Warning 25: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.05 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+Serial Connection Router is being destroyed. Time spent on path search: 0.000 seconds.
+# Computing placement delta delay look-up took 0.20 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+
+Bounding box mode is Cube
+
+# Compressed grid construction
+# Compressed grid construction took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+# Placement
+## Initial Placement
+Initial placement iteration 0 has finished successfully
+## Initial Placement took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+Using simple RL 'Softmax agent' for choosing move and block types
+
+BB estimate of min-dist (placement) wire length: 9935
+
+Completed placement consistency check successfully.
+Initial placement cost: 1 bb_cost: 103.493 td_cost: 5.17647e-07
+Initial placement estimated Critical Path Delay (CPD): 22.4021 ns
+Initial placement estimated setup Total Negative Slack (sTNS): -1714.28 ns
+Initial placement estimated setup Worst Negative Slack (sWNS): -22.4021 ns
+
+Initial placement estimated setup slack histogram:
+[ -2.2e-08:   -2e-08)   6 (  2.1%) |**
+[   -2e-08: -1.8e-08)  26 (  9.0%) |***********
+[ -1.8e-08: -1.6e-08)   0 (  0.0%) |
+[ -1.6e-08: -1.4e-08)   0 (  0.0%) |
+[ -1.4e-08: -1.2e-08)   0 (  0.0%) |
+[ -1.2e-08: -9.4e-09)   6 (  2.1%) |**
+[ -9.4e-09: -7.2e-09)  26 (  9.0%) |***********
+[ -7.2e-09: -5.1e-09) 115 ( 39.8%) |***********************************************
+[ -5.1e-09: -2.9e-09)  14 (  4.8%) |******
+[ -2.9e-09: -7.4e-10)  96 ( 33.2%) |***************************************
+Placement contains 4 placement macros involving 8 blocks (average macro size 2.000000)
+
+Moves per temperature: 1008
+Warning 26: Starting t: 148 of 301 configurations accepted.
+
+---- ------ ------- ------- ---------- ---------- ------- ---------- -------- ------- ------- ------ -------- --------- ------
+Tnum   Time       T Av Cost Av BB Cost Av TD Cost     CPD       sTNS     sWNS Ac Rate Std Dev  R lim Crit Exp Tot Moves  Alpha
+      (sec)                                          (ns)       (ns)     (ns)                                                 
+---- ------ ------- ------- ---------- ---------- ------- ---------- -------- ------- ------- ------ -------- --------- ------
+   1    0.0 5.3e-04   0.949      83.90 4.3052e-07  22.808  -1.65e+03  -22.808   0.637  0.0327   15.0     1.00      1008  1.000
+   2    0.0 5.0e-04   0.976      76.34 4.0232e-07  21.474  -1.64e+03  -21.474   0.586  0.0130   15.0     1.00      2016  0.950
+   3    0.0 4.8e-04   0.998      74.51 3.941e-07   21.415  -1.56e+03  -21.415   0.599  0.0037   15.0     1.00      3024  0.950
+   4    0.0 4.5e-04   0.996      74.12 3.932e-07   21.351   -1.6e+03  -21.351   0.561  0.0041   15.0     1.00      4032  0.950
+   5    0.0 4.3e-04   0.993      73.06 3.9154e-07  21.144  -1.57e+03  -21.144   0.573  0.0052   15.0     1.00      5040  0.950
+   6    0.0 4.1e-04   0.996      71.46 3.9419e-07  20.823  -1.56e+03  -20.823   0.528  0.0024   15.0     1.00      6048  0.950
+   7    0.0 3.9e-04   0.998      70.47 3.949e-07   20.778  -1.54e+03  -20.778   0.490  0.0019   15.0     1.00      7056  0.950
+   8    0.0 3.7e-04   0.998      70.06 3.9291e-07  21.055  -1.56e+03  -21.055   0.498  0.0020   15.0     1.00      8064  0.950
+   9    0.0 3.5e-04   0.994      70.11 3.9136e-07  21.124  -1.54e+03  -21.124   0.476  0.0035   15.0     1.00      9072  0.950
+  10    0.0 3.3e-04   0.996      69.33 3.9475e-07  20.739  -1.54e+03  -20.739   0.482  0.0033   15.0     1.00     10080  0.950
+  11    0.2 3.2e-04   0.998      68.94 3.915e-07   20.848  -1.56e+03  -20.848   0.469  0.0016   15.0     1.00     11088  0.950
+  12    0.0 3.0e-04   0.998      69.31 3.8862e-07  20.818  -1.55e+03  -20.818   0.484  0.0018   15.0     1.00     12096  0.950
+  13    0.0 2.9e-04   0.995      68.89 3.8586e-07  20.818  -1.56e+03  -20.818   0.458  0.0023   15.0     1.00     13104  0.950
+  14    0.0 2.7e-04   1.001      68.64 3.8409e-07  20.767  -1.55e+03  -20.767   0.432  0.0012   15.0     1.00     14112  0.950
+  15    0.0 2.6e-04   0.998      68.28 3.7174e-07  20.767  -1.55e+03  -20.767   0.438  0.0017   14.9     1.06     15120  0.950
+  16    0.0 2.4e-04   0.997      67.76 3.6677e-07  20.817  -1.57e+03  -20.817   0.444  0.0014   14.8     1.08     16128  0.950
+  17    0.0 2.3e-04   0.998      67.45 3.7167e-07  20.817  -1.57e+03  -20.817   0.413  0.0026   14.9     1.05     17136  0.950
+  18    0.0 2.2e-04   0.998      67.13 3.4002e-07  20.748  -1.56e+03  -20.748   0.417  0.0010   14.5     1.25     18144  0.950
+  19    0.0 2.1e-04   1.002      67.12 3.1815e-07  20.757  -1.58e+03  -20.757   0.411  0.0013   14.2     1.42     19152  0.950
+  20    0.0 2.0e-04   1.001      67.62 2.9666e-07  20.757  -1.59e+03  -20.757   0.395  0.0019   13.7     1.63     20160  0.950
+  21    0.0 1.9e-04   1.001      67.28 2.7216e-07  20.757  -1.59e+03  -20.757   0.427  0.0010   13.1     1.94     21168  0.950
+  22    0.0 1.8e-04   1.000      66.98 2.6665e-07  20.757  -1.53e+03  -20.757   0.367  0.0009   12.9     2.03     22176  0.950
+  23    0.0 1.7e-04   0.998      67.08 2.4107e-07  20.757  -1.54e+03  -20.757   0.397  0.0027   12.0     2.50     23184  0.950
+  24    0.0 1.6e-04   0.997      66.58 2.2967e-07  20.706  -1.54e+03  -20.706   0.361  0.0026   11.5     2.76     24192  0.950
+  25    0.0 1.5e-04   1.000      66.36 2.1437e-07  20.706  -1.54e+03  -20.706   0.371  0.0004   10.6     3.21     25200  0.950
+  26    0.0 1.5e-04   0.999      66.39 2.0427e-07  20.706  -1.54e+03  -20.706   0.372  0.0006    9.8     3.58     26208  0.950
+  27    0.0 1.4e-04   0.999      66.37 1.9641e-07  20.706  -1.54e+03  -20.706   0.342  0.0014    9.2     3.91     27216  0.950
+  28    0.0 1.3e-04   0.999      65.89 1.8716e-07  20.706  -1.56e+03  -20.706   0.360  0.0009    8.3     4.36     28224  0.950
+  29    0.0 1.3e-04   1.000      65.84 1.8114e-07  20.706  -1.55e+03  -20.706   0.338  0.0008    7.6     4.69     29232  0.950
+  30    0.0 1.2e-04   0.998      65.65 1.7445e-07  20.706  -1.55e+03  -20.706   0.329  0.0011    6.8     5.08     30240  0.950
+  31    0.0 1.1e-04   0.999      65.61 1.7174e-07  20.528  -1.52e+03  -20.528   0.340  0.0009    6.1     5.46     31248  0.950
+  32    0.0 1.1e-04   0.999      64.89 1.6846e-07  20.528  -1.54e+03  -20.528   0.329  0.0007    5.5     5.76     32256  0.950
+  33    0.0 1.0e-04   0.998      65.17 1.6356e-07  20.528  -1.54e+03  -20.528   0.344  0.0010    4.9     6.06     33264  0.950
+  34    0.0 9.7e-05   0.994      64.98 1.5909e-07  20.528  -1.54e+03  -20.528   0.360  0.0020    4.4     6.30     34272  0.950
+  35    0.0 9.2e-05   0.996      64.73 1.5133e-07  20.528  -1.52e+03  -20.528   0.307  0.0010    4.1     6.47     35280  0.950
+  36    0.0 8.8e-05   0.999      64.44 1.4973e-07  20.499  -1.53e+03  -20.499   0.343  0.0007    3.5     6.74     36288  0.950
+  37    0.0 8.3e-05   0.999      64.26 1.4773e-07  20.499  -1.53e+03  -20.499   0.325  0.0006    3.2     6.91     37296  0.950
+  38    0.0 7.9e-05   0.997      63.99 1.4552e-07  20.499  -1.53e+03  -20.499   0.323  0.0012    2.8     7.09     38304  0.950
+  39    0.0 7.5e-05   0.999      64.08 1.4331e-07  20.499  -1.54e+03  -20.499   0.290  0.0004    2.5     7.26     39312  0.950
+  40    0.0 7.1e-05   0.998      63.76 1.4143e-07  20.499  -1.51e+03  -20.499   0.392  0.0010    2.1     7.45     40320  0.950
+  41    0.0 6.8e-05   0.998      63.69 1.4186e-07  20.457  -1.51e+03  -20.457   0.431  0.0007    2.0     7.50     41328  0.950
+  42    0.0 6.5e-05   0.999      63.49 1.4159e-07  20.457  -1.52e+03  -20.457   0.361  0.0006    2.0     7.51     42336  0.950
+  43    0.0 6.1e-05   1.000      63.25 1.4092e-07  20.457  -1.51e+03  -20.457   0.354  0.0003    1.8     7.58     43344  0.950
+  44    0.0 5.8e-05   1.000      63.15 1.4013e-07  20.457  -1.51e+03  -20.457   0.358  0.0003    1.7     7.66     44352  0.950
+  45    0.0 5.5e-05   1.000      63.11 1.3961e-07  20.457  -1.51e+03  -20.457   0.363  0.0002    1.5     7.73     45360  0.950
+  46    0.0 5.3e-05   0.999      63.02 1.3931e-07  20.457  -1.51e+03  -20.457   0.357  0.0007    1.4     7.79     46368  0.950
+  47    0.0 5.0e-05   1.000      62.87 1.3884e-07  20.457  -1.51e+03  -20.457   0.351  0.0004    1.3     7.85     47376  0.950
+  48    0.0 4.7e-05   1.000      62.74 1.3847e-07  20.457  -1.53e+03  -20.457   0.306  0.0003    1.2     7.91     48384  0.950
+  49    0.0 4.5e-05   1.000      62.62 1.3778e-07  20.457  -1.52e+03  -20.457   0.319  0.0003    1.0     7.99     49392  0.950
+  50    0.0 4.3e-05   1.000      62.64 1.3563e-07  20.499  -1.54e+03  -20.499   0.320  0.0002    1.0     8.00     50400  0.950
+  51    0.0 4.1e-05   1.000      62.57 1.3572e-07  20.499  -1.54e+03  -20.499   0.318  0.0001    1.0     8.00     51408  0.950
+  52    0.0 3.9e-05   1.000      62.61 1.3569e-07  20.499  -1.54e+03  -20.499   0.320  0.0002    1.0     8.00     52416  0.950
+  53    0.0 3.7e-05   1.000      62.55 1.357e-07   20.499  -1.52e+03  -20.499   0.327  0.0001    1.0     8.00     53424  0.950
+  54    0.0 3.5e-05   1.000      62.53 1.3572e-07  20.499  -1.53e+03  -20.499   0.316  0.0001    1.0     8.00     54432  0.950
+  55    0.0 3.3e-05   1.000      62.39 1.3599e-07  20.499  -1.52e+03  -20.499   0.304  0.0002    1.0     8.00     55440  0.950
+  56    0.0 3.1e-05   1.000      62.37 1.3595e-07  20.499  -1.52e+03  -20.499   0.311  0.0001    1.0     8.00     56448  0.950
+  57    0.0 3.0e-05   1.000      62.27 1.3597e-07  20.499  -1.52e+03  -20.499   0.327  0.0001    1.0     8.00     57456  0.950
+  58    0.0 2.8e-05   1.000      62.22 1.3596e-07  20.499  -1.54e+03  -20.499   0.310  0.0001    1.0     8.00     58464  0.950
+  59    0.0 2.7e-05   1.000      62.19 1.3578e-07  20.499  -1.52e+03  -20.499   0.301  0.0001    1.0     8.00     59472  0.950
+  60    0.0 2.6e-05   1.000      62.18 1.3571e-07  20.499  -1.52e+03  -20.499   0.274  0.0001    1.0     8.00     60480  0.950
+  61    0.0 2.4e-05   1.000      62.25 1.3569e-07  20.499  -1.52e+03  -20.499   0.313  0.0001    1.0     8.00     61488  0.950
+  62    0.0 2.3e-05   1.000      62.24 1.3568e-07  20.499  -1.52e+03  -20.499   0.312  0.0001    1.0     8.00     62496  0.950
+  63    0.0 2.2e-05   1.000      62.25 1.3563e-07  20.499  -1.52e+03  -20.499   0.292  0.0000    1.0     8.00     63504  0.950
+  64    0.0 2.1e-05   1.000      62.26 1.3541e-07  20.499  -1.52e+03  -20.499   0.305  0.0001    1.0     8.00     64512  0.950
+  65    0.0 2.0e-05   1.000      62.21 1.3547e-07  20.499  -1.52e+03  -20.499   0.303  0.0001    1.0     8.00     65520  0.950
+  66    0.0 1.9e-05   1.000      62.18 1.3565e-07  20.499  -1.52e+03  -20.499   0.303  0.0000    1.0     8.00     66528  0.950
+  67    0.0 1.8e-05   1.000      62.16 1.3567e-07  20.499  -1.52e+03  -20.499   0.300  0.0001    1.0     8.00     67536  0.950
+  68    0.0 1.7e-05   1.000      62.18 1.3565e-07  20.499  -1.52e+03  -20.499   0.308  0.0000    1.0     8.00     68544  0.950
+  69    0.0 1.6e-05   1.000      62.18 1.3565e-07  20.499  -1.52e+03  -20.499   0.295  0.0001    1.0     8.00     69552  0.950
+  70    0.0 1.5e-05   1.000      62.15 1.3567e-07  20.499  -1.52e+03  -20.499   0.281  0.0001    1.0     8.00     70560  0.950
+  71    0.0 1.5e-05   1.000      62.14 1.3544e-07  20.499  -1.52e+03  -20.499   0.277  0.0000    1.0     8.00     71568  0.950
+  72    0.0 1.4e-05   1.000      62.13 1.3546e-07  20.499  -1.52e+03  -20.499   0.297  0.0000    1.0     8.00     72576  0.950
+  73    0.0 1.3e-05   1.000      62.13 1.3546e-07  20.499  -1.52e+03  -20.499   0.281  0.0000    1.0     8.00     73584  0.950
+  74    0.0 1.2e-05   1.000      62.13 1.3546e-07  20.499  -1.52e+03  -20.499   0.267  0.0000    1.0     8.00     74592  0.950
+  75    0.0 1.2e-05   1.000      62.12 1.3546e-07  20.499  -1.52e+03  -20.499   0.292  0.0000    1.0     8.00     75600  0.950
+  76    0.0 1.1e-05   1.000      62.12 1.3546e-07  20.499  -1.54e+03  -20.499   0.277  0.0000    1.0     8.00     76608  0.950
+  77    0.0 1.1e-05   1.000      62.12 1.3544e-07  20.499  -1.52e+03  -20.499   0.312  0.0000    1.0     8.00     77616  0.950
+  78    0.0 1.0e-05   1.000      62.13 1.3543e-07  20.499  -1.54e+03  -20.499   0.298  0.0000    1.0     8.00     78624  0.950
+  79    0.0 9.7e-06   1.000      62.13 1.3543e-07  20.499  -1.54e+03  -20.499   0.278  0.0000    1.0     8.00     79632  0.950
+  80    0.0 9.2e-06   1.000      62.13 1.3543e-07  20.499  -1.54e+03  -20.499   0.291  0.0000    1.0     8.00     80640  0.950
+  81    0.0 8.7e-06   1.000      62.12 1.3545e-07  20.499  -1.53e+03  -20.499   0.293  0.0000    1.0     8.00     81648  0.950
+  82    0.0 8.3e-06   1.000      62.12 1.3544e-07  20.499  -1.52e+03  -20.499   0.289  0.0000    1.0     8.00     82656  0.950
+  83    0.0 7.9e-06   1.000      62.12 1.3543e-07  20.499  -1.53e+03  -20.499   0.251  0.0000    1.0     8.00     83664  0.950
+  84    0.0 7.5e-06   1.000      62.11 1.3545e-07  20.499  -1.52e+03  -20.499   0.276  0.0001    1.0     8.00     84672  0.950
+  85    0.0 7.1e-06   1.000      62.08 1.3546e-07  20.499  -1.52e+03  -20.499   0.287  0.0000    1.0     8.00     85680  0.950
+  86    0.0 0.0e+00   1.000      62.08 1.3545e-07  20.499  -1.52e+03  -20.499   0.118  0.0000    1.0     8.00     86688  0.950
+## Placement Quench took 0.00 seconds (max_rss 69.6 MiB)
+post-quench CPD = 20.4989 (ns) 
+
+BB estimate of min-dist (placement) wire length: 5959
+
+Completed placement consistency check successfully.
+
+Swaps called: 86989
+
+Aborted Move Reasons:
+  macro_from swap to location illegal: 25
+
+Placement estimated critical path delay (least slack): 20.4989 ns, Fmax: 48.7831 MHz
+Placement estimated setup Worst Negative Slack (sWNS): -20.4989 ns
+Placement estimated setup Total Negative Slack (sTNS): -1519.06 ns
+
+Placement estimated setup slack histogram:
+[   -2e-08: -1.9e-08)  5 (  1.7%) |***
+[ -1.9e-08: -1.7e-08) 27 (  9.3%) |**************
+[ -1.7e-08: -1.5e-08)  0 (  0.0%) |
+[ -1.5e-08: -1.3e-08)  0 (  0.0%) |
+[ -1.3e-08: -1.1e-08)  0 (  0.0%) |
+[ -1.1e-08: -8.6e-09)  6 (  2.1%) |***
+[ -8.6e-09: -6.7e-09) 26 (  9.0%) |*************
+[ -6.7e-09: -4.7e-09) 57 ( 19.7%) |*****************************
+[ -4.7e-09: -2.7e-09) 72 ( 24.9%) |************************************
+[ -2.7e-09: -7.4e-10) 96 ( 33.2%) |************************************************
+
+Placement estimated geomean non-virtual intra-domain period: 20.4989 ns (48.7831 MHz)
+Placement estimated fanout-weighted geomean non-virtual intra-domain period: 20.4989 ns (48.7831 MHz)
+
+Placement cost: 0.999884, bb_cost: 62.077, td_cost: 1.35462e-07, 
+
+Placement resource usage:
+  io      implemented as io     : 258
+  clb     implemented as clb    : 31
+  mult_27 implemented as mult_27: 12
+
+Placement number of temperatures: 86
+Placement total # of swap attempts: 86989
+	Swaps accepted: 31222 (35.9 %)
+	Swaps rejected: 49150 (56.5 %)
+	Swaps aborted:  6617 ( 7.6 %)
+
+
+Placement perturbation distribution by block and move type: 
+------------------ ----------------- ---------------- ---------------- --------------- ------------ 
+    Block Type         Move Type       (%) of Total      Accepted(%)     Rejected(%)    Aborted(%)
+------------------ ----------------- ---------------- ---------------- --------------- ------------ 
+io                 Uniform                21.66            43.99           56.01          0.00         
+                   Median                 21.03            39.70           49.22          11.08        
+                   Centroid               21.34            41.16           48.84          9.99         
+                   W. Centroid            21.30            41.98           47.94          10.08        
+                   W. Median              0.14             14.40           67.20          18.40        
+                   Crit. Uniform          0.06             18.75           81.25          0.00         
+                   Feasible Region        0.04             11.11           88.89          0.00         
+
+clb                Uniform                2.56             1.17            98.25          0.58         
+                   Median                 2.53             2.41            91.46          6.13         
+                   Centroid               2.40             2.53            97.32          0.14         
+                   W. Centroid            2.68             2.66            93.92          3.43         
+                   W. Median              0.02             0.00            82.35          17.65        
+                   Crit. Uniform          0.10             0.00            100.00         0.00         
+                   Feasible Region        0.09             0.00            97.37          2.63         
+
+mult_27            Uniform                1.02             0.67            99.33          0.00         
+                   Median                 1.01             1.03            73.83          25.14        
+                   Centroid               0.98             0.59            76.93          22.48        
+                   W. Centroid            0.97             0.71            76.54          22.75        
+                   W. Median              0.00             0.00            50.00          50.00        
+                   Crit. Uniform          0.04             0.00            100.00         0.00         
+                   Feasible Region        0.03             0.00            88.00          12.00        
+
+
+Placement Quench timing analysis took 0.00121482 seconds (0.00112404 STA, 9.0782e-05 slack) (1 full updates: 1 setup, 0 hold, 0 combined).
+Placement Total  timing analysis took 0.112374 seconds (0.104079 STA, 0.0082953 slack) (88 full updates: 88 setup, 0 hold, 0 combined).
+update_td_costs: connections 0 nets 0 sum_nets 0 total 0
+# Placement took 0.47 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+
+# Routing
+Initializing minimum channel width search based on maximum CLB pins
+
+Attempting to route at 104 channels (binary search bounds: [-1, -1])
+## Build routing resource graph
+## Build routing resource graph took 0.14 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 42352
+  RR Graph Edges: 340892
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.05 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 27: Found no more sample locations for SOURCE in io
+Warning 28: Found no more sample locations for OPIN in io
+Warning 29: Found no more sample locations for SOURCE in clb
+Warning 30: Found no more sample locations for OPIN in clb
+Warning 31: Found no more sample locations for SOURCE in mult_27
+Warning 32: Found no more sample locations for OPIN in mult_27
+Warning 33: Found no more sample locations for SOURCE in memory
+Warning 34: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.01 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.05 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.01 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  181073     728    1265     542 ( 1.280%)    9811 (22.5%)   20.281     -1512.    -20.281      0.000      0.000      N/A
+Incr Slack updates 88 in 0.00248446 sec
+Full Max Req/Worst Slack updates 15 in 9.2863e-05 sec
+Incr Max Req/Worst Slack updates 73 in 0.000506417 sec
+Incr Criticality updates 66 in 0.00320856 sec
+Full Criticality updates 22 in 0.00128817 sec
+   2    0.0     0.5    0  159647     487     983     274 ( 0.647%)    9857 (22.6%)   20.281     -1512.    -20.281      0.000      0.000      N/A
+   3    0.0     0.6    0  124839     307     652     192 ( 0.453%)    9951 (22.8%)   20.281     -1488.    -20.281      0.000      0.000      N/A
+   4    0.0     0.8    0  105685     230     490     144 ( 0.340%)   10010 (22.9%)   20.281     -1489.    -20.281      0.000      0.000      N/A
+   5    0.0     1.1    0   93798     187     421     103 ( 0.243%)   10137 (23.2%)   20.281     -1494.    -20.281      0.000      0.000      N/A
+   6    0.0     1.4    0   68642     133     302      58 ( 0.137%)   10224 (23.4%)   20.281     -1504.    -20.281      0.000      0.000      N/A
+   7    0.0     1.9    0   43881      83     182      42 ( 0.099%)   10273 (23.5%)   20.281     -1493.    -20.281      0.000      0.000      N/A
+   8    0.0     2.4    0   36914      61     138      26 ( 0.061%)   10307 (23.6%)   20.281     -1493.    -20.281      0.000      0.000      N/A
+   9    0.0     3.1    0   25101      40      97       9 ( 0.021%)   10360 (23.7%)   20.281     -1494.    -20.281      0.000      0.000      N/A
+  10    0.0     4.1    0    9318      17      43       8 ( 0.019%)   10382 (23.8%)   20.281     -1494.    -20.281      0.000      0.000       13
+  11    0.0     5.3    0   10787      16      43       8 ( 0.019%)   10403 (23.8%)   20.281     -1494.    -20.281      0.000      0.000       14
+  12    0.0     6.9    0   10296      11      32       4 ( 0.009%)   10426 (23.9%)   20.281     -1495.    -20.281      0.000      0.000       15
+  13    0.0     9.0    0    4976       5      19       0 ( 0.000%)   10424 (23.9%)   20.281     -1495.    -20.281      0.000      0.000       15
+Restoring best routing
+Critical path: 20.2812 ns
+Successfully routed after 13 routing iterations.
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 350 ( 26.7%) |***********************************************
+[      0.1:      0.2) 169 ( 12.9%) |***********************
+[      0.2:      0.3) 122 (  9.3%) |****************
+[      0.3:      0.4)  96 (  7.3%) |*************
+[      0.4:      0.5)  86 (  6.6%) |************
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7) 114 (  8.7%) |***************
+[      0.7:      0.8)  31 (  2.4%) |****
+[      0.8:      0.9)  30 (  2.3%) |****
+[      0.9:        1) 313 ( 23.9%) |******************************************
+Router Stats: total_nets_routed: 2305 total_connections_routed: 4667 total_heap_pushes: 874957 total_heap_pops: 274200 
+Serial Connection Router is being destroyed. Time spent on path search: 0.078 seconds.
+
+Attempting to route at 52 channels (binary search bounds: [-1, 104])
+## Build routing resource graph
+## Build routing resource graph took 0.07 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 35720
+  RR Graph Edges: 182457
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 35: Found no more sample locations for SOURCE in io
+Warning 36: Found no more sample locations for OPIN in io
+Warning 37: Found no more sample locations for SOURCE in clb
+Warning 38: Found no more sample locations for OPIN in clb
+Warning 39: Found no more sample locations for SOURCE in mult_27
+Warning 40: Found no more sample locations for OPIN in mult_27
+Warning 41: Found no more sample locations for SOURCE in memory
+Warning 42: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  174506     728    1265     798 ( 2.234%)   10545 (48.3%)   21.226     -1564.    -21.226      0.000      0.000      N/A
+   2    0.0     0.5    0  181444     629    1161     612 ( 1.713%)   10547 (48.3%)   21.226     -1548.    -21.226      0.000      0.000      N/A
+   3    0.0     0.6    0  193086     531    1003     537 ( 1.503%)   11085 (50.8%)   21.226     -1588.    -21.226      0.000      0.000      N/A
+   4    0.0     0.8    0  216275     508    1028     481 ( 1.347%)   11395 (52.2%)   21.226     -1716.    -21.226      0.000      0.000      N/A
+   5    0.0     1.1    0  222976     451     903     402 ( 1.125%)   11787 (54.0%)   21.226     -1624.    -21.226      0.000      0.000      N/A
+   6    0.0     1.4    0  219087     388     825     330 ( 0.924%)   12168 (55.7%)   21.226     -1691.    -21.226      0.000      0.000      N/A
+   7    0.0     1.9    0  219865     358     784     315 ( 0.882%)   12391 (56.7%)   21.226     -1821.    -21.226      0.000      0.000      N/A
+   8    0.0     2.4    0  196567     312     680     228 ( 0.638%)   12719 (58.2%)   21.226     -1788.    -21.226      0.000      0.000      N/A
+   9    0.0     3.1    0  193740     276     619     196 ( 0.549%)   12976 (59.4%)   21.226     -1772.    -21.226      0.000      0.000      N/A
+  10    0.0     4.1    0  183435     243     546     166 ( 0.465%)   13421 (61.5%)   21.226     -1807.    -21.226      0.000      0.000       38
+  11    0.0     5.3    0  172846     225     498     153 ( 0.428%)   13783 (63.1%)   21.226     -1867.    -21.226      0.000      0.000       38
+  12    0.0     6.9    0  154718     187     419     127 ( 0.356%)   14096 (64.5%)   21.226     -1954.    -21.226      0.000      0.000       40
+  13    0.0     9.0    0  151222     169     390     113 ( 0.316%)   14446 (66.1%)   21.279     -1917.    -21.279      0.000      0.000       41
+  14    0.0    11.6    0  164317     193     459     100 ( 0.280%)   14737 (67.5%)   21.226     -1952.    -21.226      0.000      0.000       42
+  15    0.0    15.1    0  139294     136     309      97 ( 0.272%)   15186 (69.5%)   21.226     -1991.    -21.226      0.000      0.000       47
+  16    0.0    19.7    0  132739     130     313      83 ( 0.232%)   15336 (70.2%)   21.279     -1980.    -21.279      0.000      0.000       50
+  17    0.0    25.6    0  124434     166     407      76 ( 0.213%)   15495 (70.9%)   21.409     -2112.    -21.409      0.000      0.000       53
+  18    0.0    33.3    0  106509     162     381      64 ( 0.179%)   15559 (71.2%)   21.486     -2110.    -21.486      0.000      0.000       54
+  19    0.0    43.3    0  114875     155     374      58 ( 0.162%)   15700 (71.9%)   21.486     -2102.    -21.486      0.000      0.000       54
+  20    0.0    56.2    0   98875     155     369      47 ( 0.132%)   16015 (73.3%)   21.433     -2129.    -21.433      0.000      0.000       54
+  21    0.0    73.1    0  128402     145     380      43 ( 0.120%)   16099 (73.7%)   21.486     -2145.    -21.486      0.000      0.000       52
+  22    0.0    95.0    0  104664     141     347      39 ( 0.109%)   16124 (73.8%)   21.503     -2160.    -21.503      0.000      0.000       52
+  23    0.0   123.5    0   92839     135     338      26 ( 0.073%)   16196 (74.2%)   22.201     -2161.    -22.201      0.000      0.000       52
+  24    0.0   160.6    0   71700     122     306      20 ( 0.056%)   16191 (74.1%)   21.946     -2188.    -21.946      0.000      0.000       49
+  25    0.0   208.8    0   73274     117     302      19 ( 0.053%)   16139 (73.9%)   21.946     -2122.    -21.946      0.000      0.000       46
+  26    0.0   271.4    0   70226     125     312      19 ( 0.053%)   16087 (73.7%)   22.337     -2124.    -22.337      0.000      0.000       45
+  27    0.0   352.8    0   65167     110     286      16 ( 0.045%)   16197 (74.2%)   22.337     -2124.    -22.337      0.000      0.000       45
+  28    0.0   458.7    0   64128     108     284       8 ( 0.022%)   16144 (73.9%)   22.337     -2152.    -22.337      0.000      0.000       45
+  29    0.0   596.3    0   57495     104     273      13 ( 0.036%)   16100 (73.7%)   22.337     -2152.    -22.337      0.000      0.000       42
+  30    0.0   775.1    0   54874     105     277       9 ( 0.025%)   16150 (73.9%)   22.337     -2152.    -22.337      0.000      0.000       43
+  31    0.0  1000.0    0   43894     103     264       8 ( 0.022%)   16170 (74.0%)   24.125     -2130.    -24.125      0.000      0.000       43
+  32    0.0  1000.0    0   35595      64     177       9 ( 0.025%)   16288 (74.6%)   23.503     -2125.    -23.503      0.000      0.000       43
+  33    0.0  1000.0    0   38434      89     249       5 ( 0.014%)   16259 (74.4%)   23.503     -2127.    -23.503      0.000      0.000       44
+  34    0.0  1000.0    0   37118      84     228       6 ( 0.017%)   16262 (74.5%)   23.503     -2186.    -23.503      0.000      0.000       44
+  35    0.0  1000.0    0   40620      98     257       5 ( 0.014%)   16185 (74.1%)   23.503     -2127.    -23.503      0.000      0.000       44
+  36    0.0  1000.0    0   40316      81     223       6 ( 0.017%)   16251 (74.4%)   23.503     -2139.    -23.503      0.000      0.000       45
+  37    0.0  1000.0    0   47785      88     243       3 ( 0.008%)   16206 (74.2%)   23.503     -2161.    -23.503      0.000      0.000       46
+  38    0.0  1000.0    0   38171      94     246       2 ( 0.006%)   16207 (74.2%)   23.503     -2185.    -23.503      0.000      0.000       45
+  39    0.0  1000.0    0   41218      97     252       3 ( 0.008%)   16195 (74.2%)   23.503     -2126.    -23.503      0.000      0.000       45
+  40    0.0  1000.0    0   36340      81     223       3 ( 0.008%)   16243 (74.4%)   23.503     -2128.    -23.503      0.000      0.000       45
+  41    0.0  1000.0    0   34016      82     222       3 ( 0.008%)   16301 (74.6%)   23.503     -2127.    -23.503      0.000      0.000       46
+  42    0.0  1000.0    0   35492      83     226       3 ( 0.008%)   16297 (74.6%)   23.021     -2122.    -23.021      0.000      0.000       46
+  43    0.0  1000.0    0   37994      99     253       3 ( 0.008%)   16226 (74.3%)   23.021     -2122.    -23.021      0.000      0.000       48
+  44    0.0  1000.0    0   39696      98     256       1 ( 0.003%)   16308 (74.7%)   23.021     -2139.    -23.021      0.000      0.000       48
+  45    0.0  1000.0    0   35447      94     249       0 ( 0.000%)   16328 (74.8%)   23.021     -2139.    -23.021      0.000      0.000       48
+Restoring best routing
+Critical path: 23.0211 ns
+Successfully routed after 45 routing iterations.
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 293 ( 22.3%) |***********************************************
+[      0.1:      0.2) 129 (  9.8%) |*********************
+[      0.2:      0.3)  79 (  6.0%) |*************
+[      0.3:      0.4) 124 (  9.5%) |********************
+[      0.4:      0.5) 184 ( 14.0%) |*****************************
+[      0.5:      0.6)  14 (  1.1%) |**
+[      0.6:      0.7)   2 (  0.2%) |
+[      0.7:      0.8)  41 (  3.1%) |*******
+[      0.8:      0.9) 151 ( 11.5%) |************************
+[      0.9:        1) 294 ( 22.4%) |***********************************************
+Router Stats: total_nets_routed: 8649 total_connections_routed: 19406 total_heap_pushes: 4725715 total_heap_pops: 1431955 
+Serial Connection Router is being destroyed. Time spent on path search: 0.517 seconds.
+
+Attempting to route at 26 channels (binary search bounds: [-1, 52])
+## Build routing resource graph
+## Build routing resource graph took 0.04 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 32404
+  RR Graph Edges: 103406
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.02 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 43: Found no more sample locations for SOURCE in io
+Warning 44: Found no more sample locations for OPIN in io
+Warning 45: Found no more sample locations for SOURCE in clb
+Warning 46: Found no more sample locations for OPIN in clb
+Warning 47: Found no more sample locations for SOURCE in mult_27
+Warning 48: Found no more sample locations for OPIN in mult_27
+Warning 49: Found no more sample locations for SOURCE in memory
+Warning 50: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.02 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  147082     728    1265     898 ( 2.771%)   11057 (101.3%)   22.001     -1591.    -22.001      0.000      0.000      N/A
+Wire length usage ratio 1.01255 exceeds limit of 0.85, fail routing.
+Routing failed.
+
+Failed routing attempt
+Total number of overused nodes: 898
+Total number of overused nodes is larger than the logging limit (20).
+Displaying the first 20 entries.
+Routing Failure Diagnostics: Printing Overused Nodes Information
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+   No.  NodeId  Occupancy  Capacity  RR Node    Direction    Side     PTC   Block    Xlow    Ylow   Xhigh   Yhigh
+                                        type                          NUM    Name                                 
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+     0    8547          2         1     IPIN          N/A     TOP      16     clb       5       4       5       4
+     1    8553          2         1     IPIN          N/A  BOTTOM      22     clb       5       4       5       4
+     2    8689          2         1     IPIN          N/A     TOP       8     clb       5       5       5       5
+     3    8715          3         1     IPIN          N/A  BOTTOM      34     clb       5       5       5       5
+     4    8728          2         1     IPIN          N/A    LEFT      47     clb       5       5       5       5
+     5    8735          2         1     IPIN          N/A  BOTTOM      54     clb       5       5       5       5
+     6    8840          2         1     IPIN          N/A   RIGHT       9     clb       5       6       5       6
+     7    8847          2         1     IPIN          N/A     TOP      16     clb       5       6       5       6
+     8    8859          3         1     IPIN          N/A     TOP      28     clb       5       6       5       6
+     9    8866          2         1     IPIN          N/A    LEFT      35     clb       5       6       5       6
+    10    8869          2         1     IPIN          N/A  BOTTOM      38     clb       5       6       5       6
+    11    8872          2         1     IPIN          N/A   RIGHT      41     clb       5       6       5       6
+    12    8998          2         1     IPIN          N/A   RIGHT      17     clb       5       7       5       7
+    13    8999          2         1     IPIN          N/A  BOTTOM      18     clb       5       7       5       7
+    14    9000          2         1     IPIN          N/A    LEFT      19     clb       5       7       5       7
+    15    9007          2         1     IPIN          N/A  BOTTOM      26     clb       5       7       5       7
+    16    9015          3         1     IPIN          N/A  BOTTOM      34     clb       5       7       5       7
+    17    9028          3         1     IPIN          N/A    LEFT      47     clb       5       7       5       7
+    18    9039          2         1     IPIN          N/A  BOTTOM      58     clb       5       7       5       7
+    19    9131          2         1     IPIN          N/A     TOP       0     clb       5       8       5       8
+
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 352 ( 26.8%) |***********************************************
+[      0.1:      0.2) 193 ( 14.7%) |**************************
+[      0.2:      0.3)  96 (  7.3%) |*************
+[      0.3:      0.4) 115 (  8.8%) |***************
+[      0.4:      0.5)  67 (  5.1%) |*********
+[      0.5:      0.6)  32 (  2.4%) |****
+[      0.6:      0.7) 113 (  8.6%) |***************
+[      0.7:      0.8)   0 (  0.0%) |
+[      0.8:      0.9) 126 (  9.6%) |*****************
+[      0.9:        1) 217 ( 16.6%) |*****************************
+Router Stats: total_nets_routed: 728 total_connections_routed: 1265 total_heap_pushes: 147082 total_heap_pops: 56125 
+Serial Connection Router is being destroyed. Time spent on path search: 0.014 seconds.
+
+Attempting to route at 40 channels (binary search bounds: [26, 52])
+## Build routing resource graph
+## Build routing resource graph took 0.06 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 34192
+  RR Graph Edges: 144844
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.02 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 51: Found no more sample locations for SOURCE in io
+Warning 52: Found no more sample locations for OPIN in io
+Warning 53: Found no more sample locations for SOURCE in clb
+Warning 54: Found no more sample locations for OPIN in clb
+Warning 55: Found no more sample locations for SOURCE in mult_27
+Warning 56: Found no more sample locations for OPIN in mult_27
+Warning 57: Found no more sample locations for SOURCE in memory
+Warning 58: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  160048     728    1265     861 ( 2.518%)   10623 (63.2%)   21.064     -1526.    -21.064      0.000      0.000      N/A
+   2    0.0     0.5    0  167298     651    1178     739 ( 2.161%)   10561 (62.9%)   21.064     -1552.    -21.064      0.000      0.000      N/A
+   3    0.0     0.6    0  211660     605    1129     738 ( 2.158%)   11487 (68.4%)   21.064     -1608.    -21.064      0.000      0.000      N/A
+   4    0.0     0.8    0  260766     583    1096     734 ( 2.147%)   12053 (71.7%)   21.064     -1621.    -21.064      0.000      0.000      N/A
+   5    0.0     1.1    0  294288     557    1056     653 ( 1.910%)   12344 (73.5%)   21.064     -1715.    -21.064      0.000      0.000      N/A
+   6    0.2     1.4    0  325256     539    1031     614 ( 1.796%)   12801 (76.2%)   21.064     -1760.    -21.064      0.000      0.000      N/A
+   7    0.0     1.9    0  352874     511    1012     575 ( 1.682%)   13117 (78.1%)   21.064     -1890.    -21.064      0.000      0.000      N/A
+   8    0.1     2.4    0  376044     489     976     540 ( 1.579%)   13651 (81.3%)   21.064     -1838.    -21.064      0.000      0.000      N/A
+   9    0.1     3.1    0  422081     490     983     523 ( 1.530%)   13839 (82.4%)   21.064     -1961.    -21.064      0.000      0.000      N/A
+  10    0.1     4.1    0  441482     478     959     501 ( 1.465%)   14271 (84.9%)   21.064     -1947.    -21.064      0.000      0.000      118
+  11    0.1     5.3    0  437291     463     933     487 ( 1.424%)   14646 (87.2%)   21.117     -2004.    -21.117      0.000      0.000      134
+  12    0.1     6.9    0  479747     472     933     500 ( 1.462%)   14973 (89.1%)   21.064     -2029.    -21.064      0.000      0.000      146
+  13    0.1     9.0    0  468325     474     957     511 ( 1.495%)   15327 (91.2%)   21.278     -2297.    -21.278      0.000      0.000      218
+Routing aborted, the predicted iteration for a successful route (217.6) is too high.
+Routing failed.
+
+Failed routing attempt
+Total number of overused nodes: 511
+Total number of overused nodes is larger than the logging limit (20).
+Displaying the first 20 entries.
+Routing Failure Diagnostics: Printing Overused Nodes Information
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+   No.  NodeId  Occupancy  Capacity  RR Node    Direction    Side     PTC   Block    Xlow    Ylow   Xhigh   Yhigh
+                                        type                          NUM    Name                                 
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+     0    8551          2         1     IPIN          N/A     TOP      20     clb       5       4       5       4
+     1    8701          2         1     IPIN          N/A     TOP      20     clb       5       5       5       5
+     2    8723          2         1     IPIN          N/A  BOTTOM      42     clb       5       5       5       5
+     3    8731          2         1     IPIN          N/A  BOTTOM      50     clb       5       5       5       5
+     4    8740          2         1     IPIN          N/A    LEFT      59     clb       5       5       5       5
+     5    8849          2         1     IPIN          N/A  BOTTOM      18     clb       5       6       5       6
+     6    8850          2         1     IPIN          N/A    LEFT      19     clb       5       6       5       6
+     7    8870          2         1     IPIN          N/A    LEFT      39     clb       5       6       5       6
+     8    8871          2         1     IPIN          N/A     TOP      40     clb       5       6       5       6
+     9    8873          2         1     IPIN          N/A  BOTTOM      42     clb       5       6       5       6
+    10    9020          2         1     IPIN          N/A    LEFT      39     clb       5       7       5       7
+    11    9027          2         1     IPIN          N/A  BOTTOM      46     clb       5       7       5       7
+    12    9140          2         1     IPIN          N/A   RIGHT       9     clb       5       8       5       8
+    13    9150          2         1     IPIN          N/A    LEFT      19     clb       5       8       5       8
+    14    9159          2         1     IPIN          N/A     TOP      28     clb       5       8       5       8
+    15    9186          2         1     IPIN          N/A    LEFT      55     clb       5       8       5       8
+    16   12617          2         1     IPIN          N/A  BOTTOM      22     clb       7       2       7       2
+    17   12751          2         1     IPIN          N/A  BOTTOM       6     clb       7       3       7       3
+    18   12766          2         1     IPIN          N/A   RIGHT      21     clb       7       3       7       3
+    19   12797          2         1     IPIN          N/A     TOP      52     clb       7       3       7       3
+
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 263 ( 20.1%) |*************************************
+[      0.1:      0.2) 147 ( 11.2%) |********************
+[      0.2:      0.3)  80 (  6.1%) |***********
+[      0.3:      0.4)  51 (  3.9%) |*******
+[      0.4:      0.5) 247 ( 18.8%) |**********************************
+[      0.5:      0.6)  35 (  2.7%) |*****
+[      0.6:      0.7)   0 (  0.0%) |
+[      0.7:      0.8) 119 (  9.1%) |*****************
+[      0.8:      0.9)  31 (  2.4%) |****
+[      0.9:        1) 338 ( 25.8%) |***********************************************
+Router Stats: total_nets_routed: 7040 total_connections_routed: 13508 total_heap_pushes: 4397160 total_heap_pops: 1477179 
+Serial Connection Router is being destroyed. Time spent on path search: 0.663 seconds.
+
+Attempting to route at 46 channels (binary search bounds: [40, 52])
+## Build routing resource graph
+## Build routing resource graph took 0.06 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 34956
+  RR Graph Edges: 164650
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 59: Found no more sample locations for SOURCE in io
+Warning 60: Found no more sample locations for OPIN in io
+Warning 61: Found no more sample locations for SOURCE in clb
+Warning 62: Found no more sample locations for OPIN in clb
+Warning 63: Found no more sample locations for SOURCE in mult_27
+Warning 64: Found no more sample locations for OPIN in mult_27
+Warning 65: Found no more sample locations for SOURCE in memory
+Warning 66: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  162919     728    1265     833 ( 2.383%)   10531 (54.5%)   20.962     -1509.    -20.962      0.000      0.000      N/A
+   2    0.0     0.5    0  179317     649    1177     715 ( 2.045%)   10704 (55.4%)   20.962     -1572.    -20.962      0.000      0.000      N/A
+   3    0.0     0.6    0  206280     559    1060     630 ( 1.802%)   11294 (58.5%)   20.962     -1652.    -20.962      0.000      0.000      N/A
+   4    0.0     0.8    0  224431     531    1031     623 ( 1.782%)   11732 (60.7%)   20.962     -1776.    -20.962      0.000      0.000      N/A
+   5    0.0     1.1    0  243626     499     985     528 ( 1.510%)   12125 (62.8%)   20.962     -1742.    -20.962      0.000      0.000      N/A
+   6    0.0     1.4    0  272092     464     939     487 ( 1.393%)   12523 (64.8%)   20.962     -1770.    -20.962      0.000      0.000      N/A
+   7    0.0     1.9    0  274264     435     900     416 ( 1.190%)   12830 (66.4%)   20.962     -1724.    -20.962      0.000      0.000      N/A
+   8    0.0     2.4    0  292918     408     875     366 ( 1.047%)   13378 (69.2%)   20.962     -1725.    -20.962      0.000      0.000      N/A
+   9    0.0     3.1    0  282391     365     786     347 ( 0.993%)   13714 (71.0%)   20.962     -1919.    -20.962      0.000      0.000      N/A
+  10    0.0     4.1    0  298408     357     767     305 ( 0.873%)   13996 (72.4%)   20.968     -1908.    -20.968      0.000      0.000       61
+  11    0.0     5.3    0  294228     345     740     267 ( 0.764%)   14527 (75.2%)   20.962     -2171.    -20.962      0.000      0.000       61
+  12    0.1     6.9    0  313205     315     671     278 ( 0.795%)   14921 (77.2%)   20.968     -2031.    -20.968      0.000      0.000       60
+  13    0.1     9.0    0  338033     309     672     273 ( 0.781%)   15331 (79.4%)   20.968     -2148.    -20.968      0.000      0.000       75
+  14    0.1    11.6    0  341162     294     644     243 ( 0.695%)   15688 (81.2%)   20.968     -2257.    -20.968      0.000      0.000       88
+  15    0.1    15.1    0  324196     295     644     239 ( 0.684%)   15887 (82.2%)   20.968     -2214.    -20.968      0.000      0.000       99
+  16    0.1    19.7    0  348469     299     683     260 ( 0.744%)   16253 (84.1%)   21.030     -2186.    -21.030      0.000      0.000      105
+  17    0.1    25.6    0  381938     328     714     247 ( 0.707%)   16248 (84.1%)   21.246     -2337.    -21.246      0.000      0.000      146
+  18    0.1    33.3    0  341609     314     697     256 ( 0.732%)   16576 (85.8%)   21.682     -2378.    -21.682      0.000      0.000      166
+Routing aborted, the predicted iteration for a successful route (166.2) is too high.
+Routing failed.
+
+Failed routing attempt
+Total number of overused nodes: 256
+Total number of overused nodes is larger than the logging limit (20).
+Displaying the first 20 entries.
+Routing Failure Diagnostics: Printing Overused Nodes Information
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+   No.  NodeId  Occupancy  Capacity  RR Node    Direction    Side     PTC   Block    Xlow    Ylow   Xhigh   Yhigh
+                                        type                          NUM    Name                                 
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+     0    8704          2         1     IPIN          N/A    LEFT      23     clb       5       5       5       5
+     1    8719          2         1     IPIN          N/A  BOTTOM      38     clb       5       5       5       5
+     2    8834          2         1     IPIN          N/A    LEFT       3     clb       5       6       5       6
+     3    8853          2         1     IPIN          N/A  BOTTOM      22     clb       5       6       5       6
+     4    8854          2         1     IPIN          N/A    LEFT      23     clb       5       6       5       6
+     5    8889          2         1     IPIN          N/A  BOTTOM      58     clb       5       6       5       6
+     6    8984          2         1     IPIN          N/A    LEFT       3     clb       5       7       5       7
+     7    9011          2         1     IPIN          N/A  BOTTOM      30     clb       5       7       5       7
+     8    9025          2         1     IPIN          N/A     TOP      44     clb       5       7       5       7
+     9    9152          2         1     IPIN          N/A   RIGHT      21     clb       5       8       5       8
+    10    9156          2         1     IPIN          N/A   RIGHT      25     clb       5       8       5       8
+    11    9158          2         1     IPIN          N/A    LEFT      27     clb       5       8       5       8
+    12    9187          2         1     IPIN          N/A     TOP      56     clb       5       8       5       8
+    13   12640          2         1     IPIN          N/A   RIGHT      45     clb       7       2       7       2
+    14   12646          2         1     IPIN          N/A    LEFT      51     clb       7       2       7       2
+    15   13355          2         1     IPIN          N/A  BOTTOM      10     clb       7       7       7       7
+    16   13843          2         1     IPIN          N/A     TOP      48     clb       7      10       7      10
+    17   13966          2         1     IPIN          N/A   RIGHT      21     clb       7      11       7      11
+    18   14807          2         1     IPIN          N/A     TOP      16     clb       8       2       8       2
+    19   14973          2         1     IPIN          N/A     TOP      32     clb       8       3       8       3
+
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 277 ( 21.1%) |**************************************
+[      0.1:      0.2) 125 (  9.5%) |*****************
+[      0.2:      0.3)  63 (  4.8%) |*********
+[      0.3:      0.4)  59 (  4.5%) |********
+[      0.4:      0.5) 213 ( 16.2%) |******************************
+[      0.5:      0.6)  78 (  5.9%) |***********
+[      0.6:      0.7)  27 (  2.1%) |****
+[      0.7:      0.8) 118 (  9.0%) |****************
+[      0.8:      0.9)  12 (  0.9%) |**
+[      0.9:        1) 339 ( 25.9%) |***********************************************
+Router Stats: total_nets_routed: 7494 total_connections_routed: 15250 total_heap_pushes: 5119486 total_heap_pops: 1709106 
+Serial Connection Router is being destroyed. Time spent on path search: 0.650 seconds.
+
+Attempting to route at 50 channels (binary search bounds: [46, 52])
+## Build routing resource graph
+## Build routing resource graph took 0.07 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 35464
+  RR Graph Edges: 176930
+## Computing router lookahead map
+### Computing wire lookahead
+### Computing wire lookahead took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+### Computing src/opin lookahead
+Warning 67: Found no more sample locations for SOURCE in io
+Warning 68: Found no more sample locations for OPIN in io
+Warning 69: Found no more sample locations for SOURCE in clb
+Warning 70: Found no more sample locations for OPIN in clb
+Warning 71: Found no more sample locations for SOURCE in mult_27
+Warning 72: Found no more sample locations for OPIN in mult_27
+Warning 73: Found no more sample locations for SOURCE in memory
+Warning 74: Found no more sample locations for OPIN in memory
+### Computing src/opin lookahead took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Computing router lookahead map took 0.03 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+## Initializing router criticalities
+Initial Net Connection Criticality Histogram:
+[        0:      0.1) 439 ( 33.5%) |***********************************************
+[      0.1:      0.2) 202 ( 15.4%) |**********************
+[      0.2:      0.3)   0 (  0.0%) |
+[      0.3:      0.4) 157 ( 12.0%) |*****************
+[      0.4:      0.5)  25 (  1.9%) |***
+[      0.5:      0.6)   0 (  0.0%) |
+[      0.6:      0.7)  86 (  6.6%) |*********
+[      0.7:      0.8)  59 (  4.5%) |******
+[      0.8:      0.9)   0 (  0.0%) |
+[      0.9:        1) 343 ( 26.2%) |*************************************
+## Initializing router criticalities took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+Iter   Time    pres  BBs    Heap  Re-Rtd  Re-Rtd Overused RR Nodes      Wirelength      CPD       sTNS       sWNS       hTNS       hWNS Est Succ
+      (sec)     fac Updt    push    Nets   Conns                                       (ns)       (ns)       (ns)       (ns)       (ns)     Iter
+---- ------ ------- ---- ------- ------- ------- ----------------- --------------- -------- ---------- ---------- ---------- ---------- --------
+   1    0.0     0.0    0  169254     728    1265     796 ( 2.245%)   10474 (49.9%)   21.401     -1531.    -21.401      0.000      0.000      N/A
+   2    0.0     0.5    0  176172     634    1157     645 ( 1.819%)   10574 (50.4%)   21.401     -1529.    -21.401      0.000      0.000      N/A
+   3    0.0     0.6    0  204271     560    1064     570 ( 1.607%)   11044 (52.6%)   21.401     -1616.    -21.401      0.000      0.000      N/A
+   4    0.0     0.8    0  216243     494     997     501 ( 1.413%)   11472 (54.6%)   21.401     -1655.    -21.401      0.000      0.000      N/A
+   5    0.0     1.1    0  219227     440     891     432 ( 1.218%)   11765 (56.0%)   21.401     -1688.    -21.401      0.000      0.000      N/A
+   6    0.0     1.4    0  227928     411     864     359 ( 1.012%)   12166 (57.9%)   21.401     -1698.    -21.401      0.000      0.000      N/A
+   7    0.0     1.9    0  217027     358     762     303 ( 0.854%)   12440 (59.2%)   21.401     -1688.    -21.401      0.000      0.000      N/A
+   8    0.0     2.4    0  239616     318     725     264 ( 0.744%)   12826 (61.1%)   21.401     -1721.    -21.401      0.000      0.000      N/A
+   9    0.0     3.1    0  222897     300     653     237 ( 0.668%)   13095 (62.4%)   21.423     -1765.    -21.423      0.000      0.000      N/A
+  10    0.0     4.1    0  184699     251     572     194 ( 0.547%)   13273 (63.2%)   21.401     -1917.    -21.401      0.000      0.000       45
+  11    0.0     5.3    0  202104     235     533     170 ( 0.479%)   13858 (66.0%)   21.401     -1918.    -21.401      0.000      0.000       46
+  12    0.0     6.9    0  201581     219     504     164 ( 0.462%)   14296 (68.1%)   21.423     -1925.    -21.423      0.000      0.000       46
+  13    0.0     9.0    0  195352     218     515     134 ( 0.378%)   14595 (69.5%)   21.423     -1957.    -21.423      0.000      0.000       51
+  14    0.1    11.6    0  192962     207     485     131 ( 0.369%)   14910 (71.0%)   21.608     -1975.    -21.608      0.000      0.000       50
+  15    0.0    15.1    0  185395     209     496     115 ( 0.324%)   15110 (72.0%)   21.608     -1968.    -21.608      0.000      0.000       54
+  16    0.0    19.7    0  180379     191     455      99 ( 0.279%)   15366 (73.2%)   21.610     -2011.    -21.610      0.000      0.000       55
+  17    0.0    25.6    0  179038     182     457      93 ( 0.262%)   15797 (75.2%)   21.630     -2088.    -21.630      0.000      0.000       56
+  18    0.0    33.3    0  169984     181     435      93 ( 0.262%)   15779 (75.1%)   21.608     -2292.    -21.608      0.000      0.000       57
+  19    0.0    43.3    0  190967     179     443      91 ( 0.257%)   15939 (75.9%)   22.873     -2213.    -22.873      0.000      0.000       63
+  20    0.0    56.2    0  165339     169     425      75 ( 0.211%)   16100 (76.7%)   22.930     -2200.    -22.930      0.000      0.000       68
+  21    0.0    73.1    0  171616     174     458      66 ( 0.186%)   16309 (77.7%)   22.873     -2410.    -22.873      0.000      0.000       69
+  22    0.0    95.0    0  128935     154     380      63 ( 0.178%)   16443 (78.3%)   22.459     -2495.    -22.459      0.000      0.000       68
+  23    0.0   123.5    0  139696     159     408      63 ( 0.178%)   16366 (77.9%)   23.137     -2195.    -23.137      0.000      0.000       68
+  24    0.0   160.6    0  149162     174     409      76 ( 0.214%)   16365 (77.9%)   25.776     -2397.    -25.776      0.000      0.000       71
+  25    0.0   208.8    0  154401     154     367      63 ( 0.178%)   16359 (77.9%)   26.937     -2458.    -26.937      0.000      0.000       83
+  26    0.0   271.4    0  123472     138     336      55 ( 0.155%)   16534 (78.7%)   29.299     -2649.    -29.299      0.000      0.000       87
+  27    0.0   352.8    0  132346     130     321      59 ( 0.166%)   16507 (78.6%)   25.776     -2335.    -25.776      0.000      0.000       89
+  28    0.0   458.7    0  145976     152     357      59 ( 0.166%)   16637 (79.2%)   27.020     -2497.    -27.020      0.000      0.000       94
+  29    0.0   596.3    0  138603     141     333      60 ( 0.169%)   16693 (79.5%)   28.760     -2479.    -28.760      0.000      0.000      106
+  30    0.0   775.1    0  147837     112     318      60 ( 0.169%)   16689 (79.5%)   26.624     -2498.    -26.624      0.000      0.000      113
+  31    0.0  1000.0    0  125465     141     341      59 ( 0.166%)   16785 (79.9%)   30.692     -2586.    -30.692      0.000      0.000      131
+  32    0.0  1000.0    0  111839     121     271      50 ( 0.141%)   16773 (79.9%)   26.191     -2447.    -26.191      0.000      0.000      141
+  33    0.0  1000.0    0  120137     148     365      45 ( 0.127%)   16812 (80.1%)   29.382     -2411.    -29.382      0.000      0.000      146
+  34    0.0  1000.0    0   86560      81     223      35 ( 0.099%)   16820 (80.1%)   31.501     -2730.    -31.501      0.000      0.000      139
+  35    0.0  1000.0    0   77512     108     253      42 ( 0.118%)   16849 (80.2%)   26.411     -2412.    -26.411      0.000      0.000      127
+  36    0.0  1000.0    0  115626     149     382      33 ( 0.093%)   16723 (79.6%)   27.848     -2422.    -27.848      0.000      0.000      126
+  37    0.0  1000.0    0   88221     108     267      25 ( 0.070%)   16813 (80.1%)   26.114     -2361.    -26.114      0.000      0.000      121
+  38    0.0  1000.0    0   68756     131     291      23 ( 0.065%)   16771 (79.9%)   26.114     -2360.    -26.114      0.000      0.000      109
+  39    0.0  1000.0    0   77250     116     287      28 ( 0.079%)   16846 (80.2%)   26.114     -2373.    -26.114      0.000      0.000      101
+  40    0.0  1000.0    0   68067     111     274      20 ( 0.056%)   16624 (79.2%)   25.996     -2371.    -25.996      0.000      0.000      100
+  41    0.0  1000.0    0   84562     113     290      17 ( 0.048%)   16724 (79.6%)   25.996     -2365.    -25.996      0.000      0.000       93
+  42    0.0  1000.0    0   57645     109     262      15 ( 0.042%)   16720 (79.6%)   25.996     -2360.    -25.996      0.000      0.000       89
+  43    0.0  1000.0    0   63307     108     265      17 ( 0.048%)   16715 (79.6%)   25.996     -2360.    -25.996      0.000      0.000       82
+  44    0.0  1000.0    0   74178     109     265      16 ( 0.045%)   16696 (79.5%)   25.582     -2341.    -25.582      0.000      0.000       82
+  45    0.0  1000.0    0   70390     108     257      14 ( 0.039%)   16663 (79.3%)   25.582     -2325.    -25.582      0.000      0.000       79
+  46    0.0  1000.0    0   58650     108     262      13 ( 0.037%)   16654 (79.3%)   25.582     -2321.    -25.582      0.000      0.000       79
+  47    0.0  1000.0    0   51214      98     244      16 ( 0.045%)   16696 (79.5%)   25.582     -2329.    -25.582      0.000      0.000       77
+  48    0.0  1000.0    0   55196      99     247      12 ( 0.034%)   16712 (79.6%)   25.582     -2328.    -25.582      0.000      0.000       78
+  49    0.0  1000.0    0   56521     104     266      15 ( 0.042%)   16757 (79.8%)   25.582     -2324.    -25.582      0.000      0.000       78
+  50    0.0  1000.0    0   63440     104     279      22 ( 0.062%)   16779 (79.9%)   27.475     -2475.    -27.475      0.000      0.000       80
+Routing failed.
+
+Failed routing attempt
+Total number of overused nodes: 22
+Total number of overused nodes is larger than the logging limit (20).
+Displaying the first 20 entries.
+Routing Failure Diagnostics: Printing Overused Nodes Information
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+   No.  NodeId  Occupancy  Capacity  RR Node    Direction    Side     PTC   Block    Xlow    Ylow   Xhigh   Yhigh
+                                        type                          NUM    Name                                 
+------ ------- ---------- --------- -------- ------------ ------- ------- ------- ------- ------- ------- -------
+     0   15258          2         1     IPIN          N/A   RIGHT      17     clb       8       5       8       5
+     1   16171          2         1     IPIN          N/A  BOTTOM      30     clb       8      11       8      11
+     2   17323          2         1     IPIN          N/A     TOP      36     clb       9       4       9       4
+     3   17344          2         1     IPIN          N/A   RIGHT      57     clb       9       4       9       4
+     4   29376          2         1    CHANX      INC_DIR     N/A      46     clb       3       1       6       1
+     5   29677          2         1    CHANX      DEC_DIR     N/A      47  memory      10       2      13       2
+     6   30017          2         1    CHANX      DEC_DIR     N/A       7     clb       4       4       7       4
+     7   30037          2         1    CHANX      DEC_DIR     N/A      33     clb       5       4       8       4
+     8   30134          2         1    CHANX      INC_DIR     N/A      24     clb      13       4      14       4
+     9   30140          2         1    CHANX      INC_DIR     N/A      48     clb      13       4      14       4
+    10   30313          2         1    CHANX      DEC_DIR     N/A      37  memory      10       5      13       5
+    11   30536          2         1    CHANX      INC_DIR     N/A      32     clb      11       6      14       6
+    12   30719          2         1    CHANX      DEC_DIR     N/A      15     clb       9       7      12       7
+    13   31132          2         1    CHANX      INC_DIR     N/A      16     clb       8       9      11       9
+    14   32042          2         1    CHANX      INC_DIR     N/A       2     clb      13      13      14      13
+    15   32778          2         1    CHANY      INC_DIR     N/A       2  memory       2       4       2       7
+    16   33137          2         1    CHANY      DEC_DIR     N/A       9     clb       4       1       4       4
+    17   34075          2         1    CHANY      DEC_DIR     N/A      41     clb       8       5       8       8
+    18   34126          2         1    CHANY      INC_DIR     N/A      48     clb       8       9       8      12
+    19   34273          2         1    CHANY      DEC_DIR     N/A      33     clb       9       4       9       7
+
+Final Net Connection Criticality Histogram:
+[        0:      0.1) 298 ( 22.7%) |***********************************************
+[      0.1:      0.2) 126 (  9.6%) |********************
+[      0.2:      0.3) 159 ( 12.1%) |*************************
+[      0.3:      0.4) 139 ( 10.6%) |**********************
+[      0.4:      0.5)  85 (  6.5%) |*************
+[      0.5:      0.6)  22 (  1.7%) |***
+[      0.6:      0.7) 104 (  7.9%) |****************
+[      0.7:      0.8)  40 (  3.1%) |******
+[      0.8:      0.9) 143 ( 10.9%) |***********************
+[      0.9:        1) 195 ( 14.9%) |*******************************
+Router Stats: total_nets_routed: 10246 total_connections_routed: 22976 total_heap_pushes: 6947015 total_heap_pops: 2204008 
+Serial Connection Router is being destroyed. Time spent on path search: 0.884 seconds.
+## Build routing resource graph
+## Build routing resource graph took 0.07 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+  RR Graph Nodes: 35720
+  RR Graph Edges: 182457
+Best routing used a channel width factor of 52.
+# Routing took 4.53 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+
+Checking to ensure routing is legal...
+# Checking to ensure non-configurable edges are legal
+# Checking to ensure non-configurable edges are legal took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+Completed routing consistency check successfully.
+
+Serial number (magic cookie) for the routing is: -1290182856
+Circuit successfully routed with a channel width factor of 52.
+# Synchronize the packed netlist to routing optimization
+## Annotating rr_node with routed nets
+## Annotating rr_node with routed nets took 0.00 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+Found 1095 mismatches between routing and packing results.
+Fixed 715 routing traces due to mismatch between routing and packing results.
+# Synchronize the packed netlist to routing optimization took 0.01 seconds (max_rss 69.6 MiB, delta_rss +0.0 MiB)
+Final Clustering Statistics: 
+----------   --------   ------------------------------------   --------------------------
+Block Type   # Blocks   Avg. # of input clocks and pins used   Avg. # of output pins used
+----------   --------   ------------------------------------   --------------------------
+     EMPTY          0                                      0                            0   
+        io        258                               0.372093                     0.627907   
+       clb         31                                25.4516                      12.0968   
+   mult_27         12                                   35.5                      16.1667   
+    memory          0                                      0                            0   
+Absorbed logical nets 458 out of 1189 nets, 731 nets not absorbed.
+
+
+Average number of bends per net: 4.15247  Maximum # of bends: 43
+
+Number of global nets: 3
+Number of routed nets (nonglobal): 728
+Wire length results (in units of 1 clb segments)...
+	Total wirelength: 16328, average net length: 22.4286
+	Maximum net length: 243
+
+Wire length results in terms of physical segments...
+	Total wiring segments used: 4546, average wire segments per net: 6.24451
+	Maximum segments used by a net: 67
+	Total local nets with reserved CLB opins: 0
+Total number of nets absorbed: 10
+
+Routing channel utilization histogram:
+[        1:      inf)   0 (  0.0%) |
+[      0.9:        1) 138 ( 30.7%) |***********************************************
+[      0.8:      0.9)  94 ( 20.9%) |********************************
+[      0.7:      0.8)  94 ( 20.9%) |********************************
+[      0.5:      0.6)  36 (  8.0%) |************
+[      0.4:      0.5)  32 (  7.1%) |***********
+[      0.3:      0.4)  18 (  4.0%) |******
+[      0.2:      0.3)   6 (  1.3%) |**
+[      0.1:      0.2)   2 (  0.4%) |*
+[        0:      0.1)  30 (  6.7%) |**********
+Maximum routing channel utilization:         1 at (5,2)
+
+X - Directed channels:   j max occ ave occ capacity
+                      ---- ------- ------- --------
+                         0      52  38.875       52
+                         1      49  32.000       52
+                         2      52  34.438       52
+                         3      51  38.125       52
+                         4      51  37.375       52
+                         5      51  35.438       52
+                         6      52  37.688       52
+                         7      50  34.562       52
+                         8      48  34.812       52
+                         9      50  32.438       52
+                        10      49  33.750       52
+                        11      49  34.812       52
+                        12      49  32.812       52
+                        13      50  31.688       52
+                        14      50  34.250       52
+Y - Directed channels:   i max occ ave occ capacity
+                      ---- ------- ------- --------
+                         0      39  25.312       52
+                         1      34  22.688       52
+                         2      38  26.062       52
+                         3      38  27.125       52
+                         4      49  32.500       52
+                         5      51  37.250       52
+                         6      51  38.875       52
+                         7      48  38.000       52
+                         8      49  37.938       52
+                         9      51  36.875       52
+                        10      46  34.312       52
+                        11      46  32.688       52
+                        12      46  33.500       52
+                        13      49  33.625       52
+                        14      52  40.688       52
+
+Total tracks in x-direction: 780, in y-direction: 780
+
+Logic area (in minimum width transistor areas, excludes I/Os and empty grid tiles)...
+	Total logic block area (Warning, need to add pitch of routing to blocks with height > 3): 4.34544e+06
+	Total used logic block area: 1.24479e+06
+
+Routing area (in minimum width transistor areas)...
+	Total routing area: 977250., per logic tile: 3817.38
+
+Total Number of Wiring Segments by Direction: direction length number
+                                              --------- ------ -------
+                                                      X      4   3314
+                                                      Y      4   3314
+
+X - Directed Wiring Segment usage by length: length utilization
+                                             ------ -----------
+                                             4         0.7
+
+Y - Directed Wiring Segment usage by length: length utilization
+                                             ------ -----------
+                                             4       0.671
+
+Segment occupancy by length: Length utilization
+                             ------ -----------
+                             L4           0.686
+
+Segment occupancy by type:              name type utilization
+                           ----------------- ---- -----------
+                           unnamed_segment_0    0       0.686
+
+Final hold Worst Negative Slack (hWNS): 0 ns
+Final hold Total Negative Slack (hTNS): 0 ns
+
+Final hold slack histogram:
+[  1.1e-10:  3.7e-10) 192 ( 66.4%) |***********************************************
+[  3.7e-10:  6.3e-10)   4 (  1.4%) |*
+[  6.3e-10:  8.8e-10)  23 (  8.0%) |******
+[  8.8e-10:  1.1e-09)  21 (  7.3%) |*****
+[  1.1e-09:  1.4e-09)  10 (  3.5%) |**
+[  1.4e-09:  1.7e-09)  22 (  7.6%) |*****
+[  1.7e-09:  1.9e-09)   6 (  2.1%) |*
+[  1.9e-09:  2.2e-09)   3 (  1.0%) |*
+[  2.2e-09:  2.4e-09)   5 (  1.7%) |*
+[  2.4e-09:  2.7e-09)   3 (  1.0%) |*
+
+Final critical path delay (least slack): 23.0211 ns, Fmax: 43.4384 MHz
+Final setup Worst Negative Slack (sWNS): -23.0211 ns
+Final setup Total Negative Slack (sTNS): -2138.98 ns
+
+Final setup slack histogram:
+[ -2.3e-08: -2.1e-08) 31 ( 10.7%) |****************
+[ -2.1e-08: -1.9e-08)  1 (  0.3%) |*
+[ -1.9e-08: -1.6e-08)  0 (  0.0%) |
+[ -1.6e-08: -1.4e-08)  0 (  0.0%) |
+[ -1.4e-08: -1.2e-08)  0 (  0.0%) |
+[ -1.2e-08: -9.7e-09) 33 ( 11.4%) |*****************
+[ -9.7e-09: -7.4e-09) 50 ( 17.3%) |*************************
+[ -7.4e-09: -5.2e-09) 78 ( 27.0%) |***************************************
+[ -5.2e-09:   -3e-09)  0 (  0.0%) |
+[   -3e-09: -7.4e-10) 96 ( 33.2%) |************************************************
+
+Final geomean non-virtual intra-domain period: 23.0211 ns (43.4384 MHz)
+Final fanout-weighted geomean non-virtual intra-domain period: 23.0211 ns (43.4384 MHz)
+
+Incr Slack updates 1 in 2.7416e-05 sec
+Full Max Req/Worst Slack updates 1 in 6.987e-06 sec
+Incr Max Req/Worst Slack updates 0 in 0 sec
+Incr Criticality updates 0 in 0 sec
+Full Criticality updates 1 in 6.5825e-05 sec
+Flow timing analysis took 0.478745 seconds (0.441623 STA, 0.0371218 slack) (236 full updates: 89 setup, 0 hold, 147 combined).
+VPR succeeded
+The entire flow of VPR took 5.93 seconds (max_rss 69.6 MiB)
+Incr Slack updates 146 in 0.00448871 sec
+Full Max Req/Worst Slack updates 24 in 0.000151605 sec
+Incr Max Req/Worst Slack updates 122 in 0.00136735 sec
+Incr Criticality updates 82 in 0.00435277 sec
+Full Criticality updates 64 in 0.00399295 sec
+	Command being timed: "/home/xfcao/vtr9.0/build/vpr/vpr ALM_com.xml diffeq1.abc --circuit_file diffeq1.abc.pre-vpr.blif"
+	User time (seconds): 5.81
+	System time (seconds): 0.09
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 71224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 41029
+	Voluntary context switches: 14
+	Involuntary context switches: 107
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

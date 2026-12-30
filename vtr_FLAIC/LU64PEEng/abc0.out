@@ -1,0 +1,154 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_LU64PEEng.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_LU64PEEng.parmys.blif 0_LU64PEEng.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_LU64PEEng.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_LU64PEEng.parmys.blif 0_LU64PEEng.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Warning: Constant-0 drivers added to 3 non-driven nets in network "LU64PEEng":
+$techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[4], $techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[5], $techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[6]
+Hierarchy reader converted 35823 instances of blackboxes.
+elapse: 5.26 seconds, total: 5.26 seconds
+ 
+Circuit Info 
+========== 
+[1;37mLU64PEEng                     :[0m i/o =75086/49327  lat =37302  nd =767411  edge =1327217  cube =1055128  lev = 398
+Total latches = 37302. Init0 = 37302. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.05 seconds, total: 5.30 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 5.30 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 4379. Mem = 101.70 MB.  Classes: Beg = 18526. End = 17928.
+Proof = 18129. Counter-example = 4357. Fail = 0. FailReal = 0. Zero = 9552.
+Final = 598167. Miter = 625741. Total = 634128. Mux = 0. (Exor = 0.) SatVars = 239433.
+starts        :             5322
+conflicts     :             4913
+decisions     :         88874643
+propagations  :        864516775
+AIG simulation   =   101.11 sec
+AIG traversal    =     0.04 sec
+SAT solving      =    65.13 sec
+    Unsat        =     0.33 sec
+    Sat          =    64.80 sec
+    Fail         =     0.00 sec
+Class refining   =    14.41 sec
+TOTAL RUNTIME    =   196.76 sec
+Allocated 24.33 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.05 sec
+Collecting candidate equivalence classes.        Time =     0.11 sec
+Simulation of 4 frames with 2 words (15 rounds). Time =     0.84 sec
+Before BMC: Equiv classes: Const1 = 50498. Class = 19901. Lit = 94856.
+After  BMC: Equiv classes: Const1 = 46003. Class = 17560. Lit = 84678.
+  0 : C =  10401. Cl =   3865. LR = 43830. NR =1091477. F =    0. - T =  1185.00 sec
+  1 : C =   9127. Cl =    874. LR =  3475. NR =1118519. F =    0. - T =   105.34 sec
+  2 : C =   8607. Cl =    688. LR =   835. NR =1123495. F =    0. - T =    14.29 sec
+  3 : C =   8083. Cl =    282. LR =   659. NR =1125669. F =    0. - T =    29.27 sec
+  4 : C =   8005. Cl =    243. LR =   365. NR =1127072. F =    0. - T =     3.96 sec
+  5 : C =   7048. Cl =    488. LR =   301. NR =1127227. F =    0. - T =     2.82 sec
+  6 : C =    139. Cl =    165. LR =   352. NR =1135933. F =    0. - T =   192.47 sec
+  7 : C =     99. Cl =    127. LR =   240. NR =1143549. F =    0. - T =     2.97 sec
+  8 : C =     81. Cl =    122. LR =   175. NR =1143577. F =    0. - T =     0.84 sec
+  9 : C =     63. Cl =    119. LR =   154. NR =1143579. F =    0. - T =     0.92 sec
+ 10 : C =     45. Cl =    116. LR =   133. NR =1143579. F =    0. - T =     1.09 sec
+ 11 : C =     28. Cl =    112. LR =   112. NR =1143581. F =    0. - T =     0.94 sec
+ 12 : C =     16. Cl =    105. LR =    93. NR =1143589. F =    0. - T =     0.91 sec
+ 13 : C =     16. Cl =    105. LR =    82. NR =1143603. F =    0. - T =     0.32 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 36.49 MB.
+AIG       : PI = 75086. PO = 49327. Latch = 37302. Node = 598167.  Ave SAT vars = 0.
+SAT calls : Proof = 1230. Cex = 22236. Fail = 0. Lits proved = 151.
+SAT solver: Vars max = 394549. Calls max = 16510. Recycles = 0. Sim rounds = 0.
+NBeg = 598167. NEnd = 597988. (Gain =   0.03 %).  RBeg = 37302. REnd = 37270. (Gain =   0.09 %).
+BMC         =    37.13 sec (  2.35 %)
+Spec reduce =     2.74 sec (  0.17 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =   674.42 sec ( 42.72 %)
+SAT solving =   857.81 sec ( 54.34 %)
+  unsat     =     0.25 sec (  0.02 %)
+  sat       =   857.56 sec ( 54.32 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =     6.53 sec (  0.41 %)
+TOTAL       =  1578.63 sec (100.00 %)
+Starting:  LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  597988  lev = 419
+Rewrite:   LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  577264  lev = 376
+Refactor:  LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  572676  lev = 441
+Balance:   LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  570890  lev = 437
+Rewrite:   LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  570327  lev = 437
+RewriteZ:  LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  568970  lev = 458
+RefactorZ: LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  567074  lev = 465
+RewriteZ:  LU64PEEng       : pi = 75086  po = 49327  lat = 37270  and =  565843  lev = 440
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node = 1040233.  Ch = 65285.  Total mem =  283.63 MB. Peak cut mem =    8.77 MB.
+nLimit 0
+Area = 196858.000000
+P:  Del =   74.00.  Ar =  196858.0.  Edge =  1116726.  Cut = 29647599.  T =    11.66 sec
+Area = 159012.000000
+P:  Del =   74.00.  Ar =  159012.0.  Edge =  1045664.  Cut = 20910097.  T =     8.80 sec
+Area = 121734.000000
+P:  Del =   74.00.  Ar =  121734.0.  Edge =   706520.  Cut = 24809579.  T =    10.33 sec
+Area = 113914.000000
+F:  Del =   74.00.  Ar =  113914.0.  Edge =   707198.  Cut = 25251011.  T =    10.44 sec
+Area = 105624.000000
+A:  Del =   74.00.  Ar =  105624.0.  Edge =   607798.  Cut = 28466593.  T =    15.52 sec
+Area = 105161.000000
+A:  Del =   74.00.  Ar =  105161.0.  Edge =   606598.  Cut = 28546009.  T =    14.66 sec
+Total time =    71.50 sec
+consruct node begin
+consruct node end
+Duplicated 33779 gates to decouple the CO drivers.
+Unique truth tables = 1164009   Memory = 28.69 MB   Time =    26.23 sec
+Useless cuts  6  =     12033  (out of  26402091)  (  0.05 %)
+Useless cuts  7  =    125531  (out of  34492825)  (  0.36 %)
+Useless cuts  8  =   2468531  (out of  41135688)  (  6.00 %)
+Useless cuts all =   2606095  (out of 145213246)  (  1.79 %)
+Performing MFS with 112356 PIs, 86597 POs, 139082 nodes (139082 flexible, 0 fixed, 0 empty).
+Nodes = 139082. Try = 138773. Resub = 2608. Div = 6926617 (ave = 49). SAT calls = 2715114. Timeouts = 0. MaxDivs = 16473.
+Attempts :   Remove   2563 out of 540751 (  0.47 %)   Resub      45 out of  48354 (  0.09 %)   
+Reduction:   Nodes     112 out of 138940 (  0.08 %)   Edges    3097 out of 640377 (  0.48 %)   
+Win =     0.34 sec (  1.57 %)
+Div =     0.63 sec (  2.90 %)
+Cnf =     2.50 sec ( 11.53 %)
+Sat =    18.10 sec ( 83.55 %)
+Oth =     0.10 sec (  0.45 %)
+ALL =    21.66 sec (100.00 %)
+The network has 1970 nodes changed by "mfs".
+[1;37mLU64PEEng                     :[0m i/o =75086/49327  lat =37270  nd =138970  edge = 637280  cube =364208  lev = 74
+elapse: 2559.77 seconds, total: 2565.07 seconds
+ 
+Output Netlist 
+============== 
+Warning: Constant-0 drivers added to 3 non-driven nets in network "LU64PEEng":
+$techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[4], $techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[5], $techmap$auto$hard_block.cc:122:cell_hard_block$93105.$auto$alumacc.cc:485:replace_alu$388867.CO[6]
+Hierarchy writer reintroduced 35823 instances of bbbbbblackboxes.
+elapse: 3.04 seconds, total: 2568.11 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_LU64PEEng.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_LU64PEEng.parmys.blif 0_LU64PEEng.raw.abc.blif; time;"
+	User time (seconds): 2565.26
+	System time (seconds): 1.68
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 42:48.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 860212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 286337
+	Voluntary context switches: 1
+	Involuntary context switches: 11012
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 60880
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

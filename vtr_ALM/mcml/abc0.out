@@ -1,0 +1,208 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mcml.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mcml.parmys.blif 0_mcml.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mcml.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mcml.parmys.blif 0_mcml.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Warning: Constant-0 drivers added to 4 non-driven nets in network "mcml":
+$techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[2], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[4], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[5], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[6] ...
+Hierarchy reader converted 29666 instances of blackboxes.
+elapse: 2.75 seconds, total: 2.75 seconds
+ 
+Circuit Info 
+========== 
+[1;37mmcml                          :[0m i/o =64730/58472  lat =51597  nd =222179  edge = 507580  cube =357424  lev = 116
+Total latches = 51597. Init0 = 51597. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.02 seconds, total: 2.77 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 2.77 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 6579. Mem = 67.37 MB.  Classes: Beg = 10338. End = 5416.
+Proof = 5547. Counter-example = 6564. Fail = 0. FailReal = 0. Zero = 11023.
+Final = 314148. Miter = 320528. Total = 325512. Mux = 0. (Exor = 0.) SatVars = 86668.
+starts        :             6611
+conflicts     :             4852
+decisions     :         80099170
+propagations  :        322861683
+AIG simulation   =    85.15 sec
+AIG traversal    =     0.04 sec
+SAT solving      =    35.24 sec
+    Unsat        =     0.11 sec
+    Sat          =    35.12 sec
+    Fail         =     0.00 sec
+Class refining   =    11.91 sec
+TOTAL RUNTIME    =   157.02 sec
+Allocated 16.50 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.04 sec
+Collecting candidate equivalence classes.        Time =     0.02 sec
+Simulation of 4 frames with 2 words (15 rounds). Time =     0.56 sec
+Before BMC: Equiv classes: Const1 = 193398. Class = 18036. Lit = 248936.
+After  BMC: Equiv classes: Const1 = 192642. Class = 17342. Lit = 245132.
+  0 : C = 180984. Cl =  12168. LR = 71089. NR =255698. F =    0. - T =   153.27 sec
+  1 : C = 173426. Cl =  12394. LR = 54423. NR =276088. F =    0. - T =    75.19 sec
+  2 : C = 168275. Cl =  10722. LR = 53982. NR =290652. F =    0. - T =    39.75 sec
+  3 : C = 162840. Cl =   5972. LR = 48489. NR =299487. F =    0. - T =    66.53 sec
+  4 : C = 156926. Cl =   6008. LR = 40616. NR =309289. F =    0. - T =    37.50 sec
+  5 : C = 151230. Cl =   5084. LR = 39273. NR =319679. F =    0. - T =    47.43 sec
+  6 : C = 145740. Cl =   4860. LR = 36663. NR =329833. F =    0. - T =    36.79 sec
+  7 : C = 140087. Cl =   4671. LR = 34779. NR =339592. F =    0. - T =    42.79 sec
+  8 : C = 134766. Cl =   4532. LR = 33413. NR =348693. F =    0. - T =    44.38 sec
+  9 : C = 129239. Cl =   4474. LR = 32143. NR =357066. F =    0. - T =    43.15 sec
+ 10 : C = 123878. Cl =   4483. LR = 31099. NR =365021. F =    0. - T =    42.52 sec
+ 11 : C = 118280. Cl =   4565. LR = 30039. NR =372927. F =    0. - T =    40.72 sec
+ 12 : C = 112534. Cl =   4643. LR = 28974. NR =381464. F =    0. - T =    45.60 sec
+ 13 : C = 106473. Cl =   4615. LR = 28093. NR =392062. F =    0. - T =    58.45 sec
+ 14 : C = 101441. Cl =   4649. LR = 26879. NR =401741. F =    0. - T =    46.60 sec
+ 15 : C =  96453. Cl =   4781. LR = 25634. NR =410538. F =    0. - T =    42.20 sec
+ 16 : C =  90891. Cl =   4813. LR = 24571. NR =419342. F =    0. - T =    37.90 sec
+ 17 : C =  86002. Cl =   4841. LR = 23607. NR =429248. F =    0. - T =    44.64 sec
+ 18 : C =  80520. Cl =   4790. LR = 22761. NR =438854. F =    0. - T =    49.88 sec
+ 19 : C =  75408. Cl =   4903. LR = 21482. NR =447516. F =    0. - T =    41.52 sec
+ 20 : C =  70327. Cl =   5080. LR = 20495. NR =455990. F =    0. - T =    42.20 sec
+ 21 : C =  65416. Cl =   5224. LR = 19388. NR =465001. F =    0. - T =    48.36 sec
+ 22 : C =  60248. Cl =   5280. LR = 18263. NR =473976. F =    0. - T =    46.80 sec
+ 23 : C =  55060. Cl =   5409. LR = 17090. NR =482760. F =    0. - T =    44.86 sec
+ 24 : C =  49770. Cl =   5503. LR = 16362. NR =491474. F =    0. - T =    47.21 sec
+ 25 : C =  44585. Cl =   5553. LR = 15112. NR =500684. F =    0. - T =    44.46 sec
+ 26 : C =  39036. Cl =   5244. LR = 14522. NR =511205. F =    0. - T =    54.63 sec
+ 27 : C =  34058. Cl =   4978. LR = 12773. NR =522409. F =    0. - T =    42.81 sec
+ 28 : C =  29179. Cl =   4890. LR = 11160. NR =532136. F =    0. - T =    41.16 sec
+ 29 : C =  25937. Cl =   4524. LR = 10319. NR =542243. F =    0. - T =    49.89 sec
+ 30 : C =  23700. Cl =   3959. LR =  8656. NR =550952. F =    0. - T =    65.91 sec
+ 31 : C =  20513. Cl =   3456. LR =  7743. NR =558329. F =    0. - T =    60.78 sec
+ 32 : C =  17739. Cl =   3260. LR =  7282. NR =564483. F =    0. - T =    43.29 sec
+ 33 : C =  15566. Cl =   3005. LR =  6585. NR =569733. F =    0. - T =    30.84 sec
+ 34 : C =  13473. Cl =   2880. LR =  5829. NR =574499. F =    0. - T =    27.03 sec
+ 35 : C =  11003. Cl =   2766. LR =  5341. NR =579439. F =    0. - T =    29.09 sec
+ 36 : C =   9519. Cl =   2612. LR =  5100. NR =584021. F =    0. - T =    30.95 sec
+ 37 : C =   8420. Cl =   2148. LR =  4482. NR =589637. F =    0. - T =    32.10 sec
+ 38 : C =   7400. Cl =   2025. LR =  3646. NR =593411. F =    0. - T =    20.75 sec
+ 39 : C =   6329. Cl =   2016. LR =  3191. NR =596387. F =    0. - T =    17.50 sec
+ 40 : C =   4802. Cl =   2120. LR =  2962. NR =599814. F =    0. - T =    21.34 sec
+ 41 : C =   3815. Cl =   1987. LR =  2755. NR =603403. F =    0. - T =    23.39 sec
+ 42 : C =   3445. Cl =   1768. LR =  2216. NR =605975. F =    0. - T =    14.58 sec
+ 43 : C =   3340. Cl =   1579. LR =  1786. NR =607119. F =    0. - T =     9.39 sec
+ 44 : C =   3299. Cl =   1447. LR =  1612. NR =607609. F =    0. - T =     4.08 sec
+ 45 : C =   3259. Cl =   1400. LR =  1542. NR =607870. F =    0. - T =     2.24 sec
+ 46 : C =   3214. Cl =   1381. LR =  1506. NR =607969. F =    0. - T =     1.09 sec
+ 47 : C =   3174. Cl =   1380. LR =  1493. NR =608058. F =    0. - T =     0.82 sec
+ 48 : C =   3130. Cl =   1383. LR =  1485. NR =608114. F =    0. - T =     1.01 sec
+ 49 : C =   3085. Cl =   1383. LR =  1480. NR =608185. F =    0. - T =     0.93 sec
+ 50 : C =   3039. Cl =   1381. LR =  1471. NR =608257. F =    0. - T =     1.16 sec
+ 51 : C =   2994. Cl =   1381. LR =  1460. NR =608330. F =    0. - T =     0.89 sec
+ 52 : C =   2952. Cl =   1381. LR =  1451. NR =608402. F =    0. - T =     0.82 sec
+ 53 : C =   2905. Cl =   1382. LR =  1443. NR =608470. F =    0. - T =     0.78 sec
+ 54 : C =   2306. Cl =   1316. LR =  1578. NR =609324. F =    0. - T =    24.35 sec
+ 55 : C =   2146. Cl =   1280. LR =  1527. NR =609579. F =    0. - T =     6.29 sec
+ 56 : C =   2102. Cl =   1285. LR =  1413. NR =609541. F =    0. - T =     0.93 sec
+ 57 : C =   2057. Cl =   1281. LR =  1411. NR =609612. F =    0. - T =     0.86 sec
+ 58 : C =   2012. Cl =   1283. LR =  1405. NR =609670. F =    0. - T =     0.86 sec
+ 59 : C =   1967. Cl =   1283. LR =  1398. NR =609742. F =    0. - T =     0.91 sec
+ 60 : C =   1922. Cl =   1283. LR =  1389. NR =609814. F =    0. - T =     1.02 sec
+ 61 : C =   1877. Cl =   1283. LR =  1380. NR =609886. F =    0. - T =     0.87 sec
+ 62 : C =   1831. Cl =   1281. LR =  1371. NR =609958. F =    0. - T =     1.14 sec
+ 63 : C =   1783. Cl =   1282. LR =  1359. NR =610039. F =    0. - T =     0.78 sec
+ 64 : C =   1737. Cl =   1280. LR =  1357. NR =610122. F =    0. - T =     1.05 sec
+ 65 : C =   1071. Cl =   1194. LR =  1481. NR =611334. F =    0. - T =    30.68 sec
+ 66 : C =    814. Cl =   1126. LR =  1520. NR =611840. F =    0. - T =    12.55 sec
+ 67 : C =    814. Cl =   1126. LR =  1324. NR =612033. F =    0. - T =     0.23 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 24.74 MB.
+AIG       : PI = 64730. PO = 58472. Latch = 51597. Node = 314148.  Ave SAT vars = 0.
+SAT calls : Proof = 137694. Cex = 39380. Fail = 0. Lits proved = 2348.
+SAT solver: Vars max = 248345. Calls max = 17827. Recycles = 0. Sim rounds = 0.
+NBeg = 314148. NEnd = 311046. (Gain =   0.99 %).  RBeg = 51597. REnd = 51529. (Gain =   0.13 %).
+BMC         =    39.54 sec (  1.92 %)
+Spec reduce =     6.39 sec (  0.31 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =   884.60 sec ( 42.88 %)
+SAT solving =  1091.13 sec ( 52.89 %)
+  unsat     =     2.52 sec (  0.12 %)
+  sat       =  1088.62 sec ( 52.76 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =    41.55 sec (  2.01 %)
+TOTAL       =  2063.20 sec (100.00 %)
+Starting:  mcml            : pi = 64730  po = 58472  lat = 51529  and =  311046  lev = 127
+Rewrite:   mcml            : pi = 64730  po = 58472  lat = 51529  and =  257754  lev = 134
+Refactor:  mcml            : pi = 64730  po = 58472  lat = 51529  and =  256060  lev = 125
+Balance:   mcml            : pi = 64730  po = 58472  lat = 51529  and =  255723  lev = 129
+Rewrite:   mcml            : pi = 64730  po = 58472  lat = 51529  and =  255154  lev = 131
+RewriteZ:  mcml            : pi = 64730  po = 58472  lat = 51529  and =  254931  lev = 123
+RefactorZ: mcml            : pi = 64730  po = 58472  lat = 51529  and =  254670  lev = 121
+RewriteZ:  mcml            : pi = 64730  po = 58472  lat = 51529  and =  253604  lev = 121
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node =  374565.  Ch = 34488.  Total mem =  137.52 MB. Peak cut mem =    4.51 MB.
+nLimit 0
+Area = 94247.000000
+P:  Del =   25.00.  Ar =   94247.0.  Edge =   413766.  Cut =  6465476.  T =     2.49 sec
+Area = 88369.000000
+P:  Del =   25.00.  Ar =   88369.0.  Edge =   402991.  Cut =  5362352.  T =     2.08 sec
+Area = 82952.000000
+P:  Del =   25.00.  Ar =   82952.0.  Edge =   358836.  Cut =  5933620.  T =     1.81 sec
+Area = 78545.000000
+F:  Del =   25.00.  Ar =   78545.0.  Edge =   338708.  Cut =  6257910.  T =     1.96 sec
+Area = 76887.000000
+A:  Del =   25.00.  Ar =   76887.0.  Edge =   310588.  Cut =  5894676.  T =     2.42 sec
+Area = 76647.000000
+A:  Del =   25.00.  Ar =   76647.0.  Edge =   309694.  Cut =  5758293.  T =     2.38 sec
+Total time =    13.20 sec
+consruct node begin
+consruct node end
+Duplicated 14893 gates to decouple the CO drivers.
+Unique truth tables = 409902   Memory = 9.28 MB   Time =     4.29 sec
+Useless cuts  6  =     11885  (out of   4606137)  (  0.26 %)
+Useless cuts  7  =   4012452  (out of   6028625)  ( 66.56 %)
+Useless cuts  8  =   5080527  (out of   5388682)  ( 94.28 %)
+Useless cuts all =   9104864  (out of  27957569)  ( 32.57 %)
+Performing MFS with 116259 PIs, 110001 POs, 91547 nodes (91547 flexible, 0 fixed, 0 empty).
+Nodes = 91547. Try = 83079. Resub = 192. Div = 3455877 (ave = 41). SAT calls = 841570. Timeouts = 0. MaxDivs = 11414.
+Attempts :   Remove    181 out of 262590 (  0.07 %)   Resub      11 out of   6389 (  0.17 %)   
+Reduction:   Nodes      18 out of  91540 (  0.02 %)   Edges     265 out of 324587 (  0.08 %)   
+Win =     0.12 sec (  2.97 %)
+Div =     0.10 sec (  2.50 %)
+Cnf =     0.64 sec ( 16.09 %)
+Sat =     3.07 sec ( 77.46 %)
+Oth =     0.04 sec (  0.98 %)
+ALL =     3.96 sec (100.00 %)
+The network has 163 nodes changed by "mfs".
+[1;37mmcml                          :[0m i/o =64730/58472  lat =51529  nd = 91529  edge = 324322  cube =193176  lev = 25
+elapse: 2294.02 seconds, total: 2296.79 seconds
+ 
+Output Netlist 
+============== 
+Warning: Constant-0 drivers added to 4 non-driven nets in network "mcml":
+$techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[2], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[4], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[5], $techmap$auto$hard_block.cc:122:cell_hard_block$32426.$auto$alumacc.cc:485:replace_alu$99687.CO[6] ...
+Hierarchy writer reintroduced 29666 instances of bbbbbblackboxes.
+elapse: 2.09 seconds, total: 2298.88 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_mcml.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_mcml.parmys.blif 0_mcml.raw.abc.blif; time;"
+	User time (seconds): 2288.57
+	System time (seconds): 5.53
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:18.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 540040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 651769
+	Voluntary context switches: 1
+	Involuntary context switches: 9224
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 47128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

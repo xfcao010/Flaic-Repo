@@ -1,0 +1,139 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_ch_intrinsics.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_ch_intrinsics.parmys.blif 0_ch_intrinsics.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_ch_intrinsics.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_ch_intrinsics.parmys.blif 0_ch_intrinsics.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Hierarchy reader converted 9 instances of blackboxes.
+elapse: 0.53 seconds, total: 0.53 seconds
+ 
+Circuit Info 
+========== 
+[1;37mmemset                        :[0m i/o =  107/  141  lat =  210  nd =   464  edge =   1070  cube =   790  lev = 8
+Total latches =   210. Init0 = 210. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.00 seconds, total: 0.53 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 0.53 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 4. Mem = 0.18 MB.  Classes: Beg = 1. End = 1.
+Proof = 1. Counter-example = 0. Fail = 0. FailReal = 0. Zero = 0.
+Final = 836. Miter = 837. Total = 837. Mux = 0. (Exor = 0.) SatVars = 8.
+starts        :                0
+conflicts     :                0
+decisions     :                0
+propagations  :               10
+AIG simulation   =     0.00 sec
+AIG traversal    =     0.00 sec
+SAT solving      =     0.00 sec
+    Unsat        =     0.00 sec
+    Sat          =     0.00 sec
+    Fail         =     0.00 sec
+Class refining   =     0.00 sec
+TOTAL RUNTIME    =     0.00 sec
+Allocated 0.05 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.00 sec
+Collecting candidate equivalence classes.        Time =     0.00 sec
+Simulation of 4 frames with 2 words ( 0 rounds). Time =     0.00 sec
+Before BMC: Equiv classes: Const1 =   997. Class =     4. Lit =  1005.
+After  BMC: Equiv classes: Const1 =   997. Class =     3. Lit =  1002.
+  0 : C =    916. Cl =     31. LR =   205. NR =    51. F =    0. - T =     0.00 sec
+  1 : C =    617. Cl =     69. LR =   206. NR =   285. F =    0. - T =     0.01 sec
+  2 : C =    608. Cl =     33. LR =   163. NR =   563. F =    0. - T =     0.00 sec
+  3 : C =    608. Cl =     32. LR =   129. NR =   584. F =    0. - T =     0.00 sec
+  4 : C =    608. Cl =     32. LR =   128. NR =   580. F =    0. - T =     0.00 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 0.07 MB.
+AIG       : PI = 107. PO = 141. Latch = 210. Node = 836.  Ave SAT vars = 0.
+SAT calls : Proof = 0. Cex = 91. Fail = 0. Lits proved = 672.
+SAT solver: Vars max = 434. Calls max = 81. Recycles = 0. Sim rounds = 0.
+NBeg = 836. NEnd = 288. (Gain =  65.55 %).  RBeg = 210. REnd = 82. (Gain =  60.95 %).
+BMC         =     0.00 sec (  1.32 %)
+Spec reduce =     0.00 sec (  3.02 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =     0.00 sec ( 31.69 %)
+SAT solving =     0.00 sec ( 19.90 %)
+  unsat     =     0.00 sec (  0.03 %)
+  sat       =     0.00 sec ( 19.88 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =     0.01 sec ( 44.08 %)
+TOTAL       =     0.01 sec (100.00 %)
+Starting:  memset          : pi =   107  po =   141  lat =    82  and =     288  lev =   7
+Rewrite:   memset          : pi =   107  po =   141  lat =    82  and =     286  lev =   7
+Refactor:  memset          : pi =   107  po =   141  lat =    82  and =     285  lev =   7
+Balance:   memset          : pi =   107  po =   141  lat =    82  and =     285  lev =   7
+Rewrite:   memset          : pi =   107  po =   141  lat =    82  and =     284  lev =   7
+RewriteZ:  memset          : pi =   107  po =   141  lat =    82  and =     284  lev =   7
+RefactorZ: memset          : pi =   107  po =   141  lat =    82  and =     283  lev =   8
+RewriteZ:  memset          : pi =   107  po =   141  lat =    82  and =     283  lev =   8
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node =     591.  Ch =    78.  Total mem =    0.23 MB. Peak cut mem =    0.02 MB.
+nLimit 0
+Area = 102.000000
+P:  Del =    3.00.  Ar =     102.0.  Edge =      389.  Cut =     3832.  T =     0.00 sec
+Area = 97.000000
+P:  Del =    3.00.  Ar =      97.0.  Edge =      383.  Cut =     3434.  T =     0.00 sec
+Area = 96.000000
+P:  Del =    3.00.  Ar =      96.0.  Edge =      381.  Cut =     3231.  T =     0.00 sec
+Area = 95.000000
+F:  Del =    3.00.  Ar =      95.0.  Edge =      378.  Cut =     2908.  T =     0.00 sec
+Area = 95.000000
+A:  Del =    3.00.  Ar =      95.0.  Edge =      378.  Cut =     3148.  T =     0.00 sec
+Area = 95.000000
+A:  Del =    3.00.  Ar =      95.0.  Edge =      378.  Cut =     3144.  T =     0.00 sec
+Total time =     0.00 sec
+consruct node begin
+consruct node end
+Duplicated 73 gates to decouple the CO drivers.
+Unique truth tables = 172   Memory = 0.22 MB   Time =     0.00 sec
+Useless cuts  7  =      1368  (out of      1371)  ( 99.78 %)
+Useless cuts  8  =      1261  (out of      1261)  (100.00 %)
+Useless cuts all =      2629  (out of     16405)  ( 16.03 %)
+Performing MFS with 189 PIs, 223 POs, 227 nodes (227 flexible, 0 fixed, 0 empty).
+Nodes = 227. Try = 227. Resub = 0. Div = 134 (ave = 0). SAT calls = 1288. Timeouts = 0. MaxDivs = 0.
+Attempts :   Remove      0 out of    451 (  0.00 %)   Resub       0 out of     13 (  0.00 %)   
+Reduction:   Nodes       0 out of    168 (  0.00 %)   Edges       0 out of    451 (  0.00 %)   
+Win =     0.00 sec (  0.86 %)
+Div =     0.00 sec (  2.59 %)
+Cnf =     0.00 sec (  7.31 %)
+Sat =     0.00 sec ( 49.22 %)
+Oth =     0.00 sec ( 40.01 %)
+ALL =     0.00 sec (100.00 %)
+[1;37mmemset                        :[0m i/o =  107/  141  lat =   82  nd =   227  edge =    451  cube =   303  lev = 3
+elapse: 0.07 seconds, total: 0.60 seconds
+ 
+Output Netlist 
+============== 
+Hierarchy writer reintroduced 9 instances of bbbbbblackboxes.
+elapse: 0.00 seconds, total: 0.60 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_ALM.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_ch_intrinsics.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_ch_intrinsics.parmys.blif 0_ch_intrinsics.raw.abc.blif; time;"
+	User time (seconds): 0.56
+	System time (seconds): 0.08
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 155916
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 40395
+	Voluntary context switches: 1
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

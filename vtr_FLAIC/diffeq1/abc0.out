@@ -1,0 +1,137 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_diffeq1.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_diffeq1.parmys.blif 0_diffeq1.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_diffeq1.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_diffeq1.parmys.blif 0_diffeq1.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Hierarchy reader converted 194 instances of blackboxes.
+elapse: 0.46 seconds, total: 0.46 seconds
+ 
+Circuit Info 
+========== 
+[1;37mdiffeq_paj_convert            :[0m i/o = 1224/  662  lat =  193  nd =   654  edge =   1583  cube =  1101  lev = 19
+Total latches =   193. Init0 = 193. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.00 seconds, total: 0.46 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 0.46 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 7. Mem = 0.42 MB.  Classes: Beg = 3. End = 1.
+Proof = 1. Counter-example = 3. Fail = 0. FailReal = 0. Zero = 0.
+Final = 1186. Miter = 1188. Total = 1188. Mux = 0. (Exor = 0.) SatVars = 184.
+starts        :                3
+conflicts     :                6
+decisions     :             3650
+propagations  :             4065
+AIG simulation   =     0.00 sec
+AIG traversal    =     0.00 sec
+SAT solving      =     0.00 sec
+    Unsat        =     0.00 sec
+    Sat          =     0.00 sec
+    Fail         =     0.00 sec
+Class refining   =     0.00 sec
+TOTAL RUNTIME    =     0.00 sec
+Allocated 0.11 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.00 sec
+Collecting candidate equivalence classes.        Time =     0.00 sec
+Simulation of 4 frames with 2 words ( 2 rounds). Time =     0.00 sec
+Before BMC: Equiv classes: Const1 =     0. Class =     2. Lit =     5.
+After  BMC: Equiv classes: Const1 =     0. Class =     1. Lit =     1.
+  0 : C =      0. Cl =      0. LR =     1. NR =  2372. F =    0. - T =     0.00 sec
+  1 : C =      0. Cl =      0. LR =     0. NR =  2372. F =    0. - T =     0.00 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 0.16 MB.
+AIG       : PI = 1224. PO = 662. Latch = 193. Node = 1186.  Ave SAT vars = 0.
+SAT calls : Proof = 1. Cex = 4. Fail = 0. Lits proved = 0.
+SAT solver: Vars max = 1031. Calls max = 1. Recycles = 0. Sim rounds = 0.
+NBeg = 1186. NEnd = 1186. (Gain =   0.00 %).  RBeg = 193. REnd = 193. (Gain =   0.00 %).
+BMC         =     0.00 sec (  7.73 %)
+Spec reduce =     0.00 sec ( 14.25 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =     0.00 sec (  5.68 %)
+SAT solving =     0.00 sec (  2.80 %)
+  unsat     =     0.00 sec (  0.09 %)
+  sat       =     0.00 sec (  2.71 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =     0.00 sec ( 69.54 %)
+TOTAL       =     0.00 sec (100.00 %)
+Starting:  diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =    1186  lev =  18
+Rewrite:   diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     976  lev =  17
+Refactor:  diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     960  lev =  17
+Balance:   diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     960  lev =  17
+Rewrite:   diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     960  lev =  17
+RewriteZ:  diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     960  lev =  17
+RefactorZ: diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     960  lev =  22
+RewriteZ:  diffeq_paj_convert : pi =  1224  po =   662  lat =   193  and =     956  lev =  23
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node =    1542.  Ch =   226.  Total mem =    0.87 MB. Peak cut mem =    0.04 MB.
+nLimit 0
+Area = 325.000000
+P:  Del =    4.00.  Ar =     325.0.  Edge =     1267.  Cut =    16924.  T =     0.01 sec
+Area = 228.000000
+P:  Del =    4.00.  Ar =     228.0.  Edge =     1170.  Cut =    19671.  T =     0.01 sec
+Area = 228.000000
+P:  Del =    4.00.  Ar =     228.0.  Edge =     1170.  Cut =    18659.  T =     0.01 sec
+Area = 226.000000
+F:  Del =    4.00.  Ar =     226.0.  Edge =     1168.  Cut =    10935.  T =     0.00 sec
+Area = 226.000000
+A:  Del =    4.00.  Ar =     226.0.  Edge =     1168.  Cut =    11473.  T =     0.00 sec
+Area = 226.000000
+A:  Del =    4.00.  Ar =     226.0.  Edge =     1168.  Cut =    11472.  T =     0.00 sec
+Total time =     0.03 sec
+consruct node begin
+consruct node end
+Duplicated 64 gates to decouple the CO drivers.
+Unique truth tables = 2465   Memory = 0.22 MB   Time =     0.01 sec
+Useless cuts  7  =        25  (out of      6899)  (  0.36 %)
+Useless cuts  8  =       398  (out of      7815)  (  5.09 %)
+Useless cuts all =       423  (out of     74500)  (  0.57 %)
+Performing MFS with 1417 PIs, 855 POs, 293 nodes (293 flexible, 0 fixed, 0 empty).
+Nodes = 293. Try = 295. Resub = 2. Div = 18803 (ave = 63). SAT calls = 4970. Timeouts = 0. MaxDivs = 0.
+Attempts :   Remove      2 out of   1242 (  0.16 %)   Resub       0 out of     28 (  0.00 %)   
+Reduction:   Nodes       0 out of    290 (  0.00 %)   Edges       2 out of   1232 (  0.16 %)   
+Win =     0.00 sec (  1.75 %)
+Div =     0.00 sec (  1.23 %)
+Cnf =     0.01 sec ( 16.20 %)
+Sat =     0.03 sec ( 78.69 %)
+Oth =     0.00 sec (  2.13 %)
+ALL =     0.04 sec (100.00 %)
+The network has 2 nodes changed by "mfs".
+[1;37mdiffeq_paj_convert            :[0m i/o = 1224/  662  lat =  193  nd =   293  edge =   1230  cube =   814  lev = 4
+elapse: 0.14 seconds, total: 0.61 seconds
+ 
+Output Netlist 
+============== 
+Hierarchy writer reintroduced 194 instances of bbbbbblackboxes.
+elapse: 0.01 seconds, total: 0.61 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_diffeq1.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_diffeq1.parmys.blif 0_diffeq1.raw.abc.blif; time;"
+	User time (seconds): 0.54
+	System time (seconds): 0.09
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 157868
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 39630
+	Voluntary context switches: 1
+	Involuntary context switches: 5
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

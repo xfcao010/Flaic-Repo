@@ -1,0 +1,144 @@
+/usr/bin/env time -v /home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_spree.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_spree.parmys.blif 0_spree.raw.abc.blif; time;
+ABC command line: "dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_spree.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_spree.parmys.blif 0_spree.raw.abc.blif; time;".
+
+ 
+Load Netlist 
+============ 
+Warning: Constant-0 drivers added to 1 non-driven nets in network "system":
+$auto$hard_block.cc:122:cell_hard_block$2934.B_AND_S[5]
+Hierarchy reader converted 192 instances of blackboxes.
+elapse: 0.40 seconds, total: 0.40 seconds
+ 
+Circuit Info 
+========== 
+[1;37msystem                        :[0m i/o =  470/  364  lat =  201  nd =  2915  edge =   6185  cube =  4844  lev = 103
+Total latches =   201. Init0 = 201. Init1 = 0. InitDC = 0. Const data = 0.
+elapse: 0.00 seconds, total: 0.41 seconds
+ 
+LUT Costs 
+========= 
+# The area/delay of k-variable LUTs:
+# k    area     delay
+1      1.00      1.00
+2      1.00      1.00
+3      1.00      1.00
+4      1.00      1.00
+elapse: 0.00 seconds, total: 0.41 seconds
+ 
+Logic Opt + Techmap 
+=================== 
+SimWords = 32. Rounds = 14. Mem = 0.61 MB.  Classes: Beg = 162. End = 155.
+Proof = 154. Counter-example = 3. Fail = 0. FailReal = 0. Zero = 7.
+Final = 3574. Miter = 3772. Total = 3782. Mux = 0. (Exor = 0.) SatVars = 1021.
+starts        :                7
+conflicts     :               13
+decisions     :             1969
+propagations  :            11739
+AIG simulation   =     0.00 sec
+AIG traversal    =     0.00 sec
+SAT solving      =     0.00 sec
+    Unsat        =     0.00 sec
+    Sat          =     0.00 sec
+    Fail         =     0.00 sec
+Class refining   =     0.00 sec
+TOTAL RUNTIME    =     0.01 sec
+Allocated 0.15 MB to store simulation information.
+Initial simulation of 4 frames with 2 words.     Time =     0.00 sec
+Collecting candidate equivalence classes.        Time =     0.00 sec
+Simulation of 4 frames with 2 words (15 rounds). Time =     0.00 sec
+Before BMC: Equiv classes: Const1 =   293. Class =   260. Lit =   711.
+After  BMC: Equiv classes: Const1 =   284. Class =   250. Lit =   690.
+  0 : C =     77. Cl =     80. LR =   301. NR =  6180. F =    0. - T =     0.03 sec
+  1 : C =     16. Cl =     54. LR =    81. NR =  6697. F =    0. - T =     0.02 sec
+  2 : C =      0. Cl =     38. LR =    52. NR =  6781. F =    0. - T =     0.01 sec
+  3 : C =      0. Cl =     38. LR =    36. NR =  6797. F =    0. - T =     0.00 sec
+Parameters: F = 1. AddF = 2. C-lim = 1000. Constr = 0. MaxLev = 0. Mem = 0.22 MB.
+AIG       : PI = 470. PO = 364. Latch = 201. Node = 3574.  Ave SAT vars = 0.
+SAT calls : Proof = 159. Cex = 192. Fail = 0. Lits proved = 38.
+SAT solver: Vars max = 2840. Calls max = 143. Recycles = 0. Sim rounds = 0.
+NBeg = 3574. NEnd = 3521. (Gain =   1.48 %).  RBeg = 201. REnd = 200. (Gain =   0.50 %).
+BMC         =     0.00 sec (  2.33 %)
+Spec reduce =     0.00 sec (  5.68 %)
+Mark cones  =     0.00 sec (  0.00 %)
+Sim SAT     =     0.02 sec ( 41.82 %)
+SAT solving =     0.02 sec ( 38.64 %)
+  unsat     =     0.00 sec (  2.38 %)
+  sat       =     0.02 sec ( 36.29 %)
+  undecided =     0.00 sec (  0.00 %)
+Other       =     0.01 sec ( 11.53 %)
+TOTAL       =     0.06 sec (100.00 %)
+Starting:  system          : pi =   470  po =   364  lat =   200  and =    3521  lev = 107
+Rewrite:   system          : pi =   470  po =   364  lat =   200  and =    3267  lev = 106
+Refactor:  system          : pi =   470  po =   364  lat =   200  and =    3164  lev = 106
+Balance:   system          : pi =   470  po =   364  lat =   200  and =    3059  lev = 106
+Rewrite:   system          : pi =   470  po =   364  lat =   200  and =    2991  lev = 106
+RewriteZ:  system          : pi =   470  po =   364  lat =   200  and =    2909  lev =  90
+RefactorZ: system          : pi =   470  po =   364  lat =   200  and =    2886  lev =  89
+RewriteZ:  system          : pi =   470  po =   364  lat =   200  and =    2856  lev =  90
+K = 8. Memory (bytes): Truth =   32. Cut =   80. Obj =  224. Set =  816. CutMin = yes
+Node =    4787.  Ch =   609.  Total mem =    1.38 MB. Peak cut mem =    0.18 MB.
+nLimit 0
+Area = 976.000000
+P:  Del =   13.00.  Ar =     976.0.  Edge =     4905.  Cut =   119761.  T =     0.07 sec
+Area = 732.000000
+P:  Del =   13.00.  Ar =     732.0.  Edge =     4443.  Cut =    89195.  T =     0.04 sec
+Area = 733.000000
+P:  Del =   13.00.  Ar =     733.0.  Edge =     4110.  Cut =    99520.  T =     0.04 sec
+Area = 676.000000
+F:  Del =   13.00.  Ar =     676.0.  Edge =     3803.  Cut =    91233.  T =     0.04 sec
+Area = 640.000000
+A:  Del =   13.00.  Ar =     640.0.  Edge =     2869.  Cut =   104797.  T =     0.05 sec
+Area = 633.000000
+A:  Del =   13.00.  Ar =     633.0.  Edge =     2851.  Cut =   104977.  T =     0.04 sec
+Total time =     0.27 sec
+consruct node begin
+consruct node end
+Duplicated 82 gates to decouple the CO drivers.
+Unique truth tables = 32416   Memory = 0.66 MB   Time =     0.07 sec
+Useless cuts  6  =       667  (out of     81059)  (  0.82 %)
+Useless cuts  7  =      4103  (out of     83986)  (  4.89 %)
+Useless cuts  8  =     22331  (out of     83985)  ( 26.59 %)
+Useless cuts all =     27101  (out of    469851)  (  5.77 %)
+Performing MFS with 670 PIs, 564 POs, 718 nodes (718 flexible, 0 fixed, 0 empty).
+Nodes = 718. Try = 747. Resub = 29. Div = 36124 (ave = 48). SAT calls = 11913. Timeouts = 0. MaxDivs = 37.
+Attempts :   Remove     26 out of   2932 (  0.89 %)   Resub       3 out of     92 (  3.26 %)   
+Reduction:   Nodes       3 out of    715 (  0.42 %)   Edges      43 out of   2933 (  1.47 %)   
+Win =     0.00 sec (  2.23 %)
+Div =     0.00 sec (  3.03 %)
+Cnf =     0.01 sec ( 14.23 %)
+Sat =     0.05 sec ( 78.97 %)
+Oth =     0.00 sec (  1.54 %)
+ALL =     0.06 sec (100.00 %)
+The network has 15 nodes changed by "mfs".
+[1;37msystem                        :[0m i/o =  470/  364  lat =  200  nd =   715  edge =   2890  cube =  1916  lev = 13
+elapse: 0.56 seconds, total: 0.97 seconds
+ 
+Output Netlist 
+============== 
+Warning: Constant-0 drivers added to 1 non-driven nets in network "system":
+$auto$hard_block.cc:122:cell_hard_block$2934.B_AND_S[5]
+Hierarchy writer reintroduced 192 instances of bbbbbblackboxes.
+elapse: 0.01 seconds, total: 0.97 seconds
+	Command being timed: "/home/xfcao/vtr9.0/vtr-verilog-to-routing/../../abc/abc -c dsd_load /home/xfcao/abc/lib_all_big.dsd; echo ""; echo "Load Netlist"; echo "============"; read 0_spree.parmys.blif; time; echo ""; echo "Circuit Info"; echo "=========="; print_stats; print_latch; time; echo ""; echo "LUT Costs"; echo "========="; print_lut; time; echo ""; echo "Logic Opt + Techmap"; echo "==================="; strash; ifraig -v; scorr -v; dc2 -v; dch -f; if -k -K 8 -v; mfs2 -v; print_stats; time; echo ""; echo "Output Netlist"; echo "=============="; write_hie 0_spree.parmys.blif 0_spree.raw.abc.blif; time;"
+	User time (seconds): 0.93
+	System time (seconds): 0.07
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 158740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 41647
+	Voluntary context switches: 1
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

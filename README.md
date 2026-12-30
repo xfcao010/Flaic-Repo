@@ -10,11 +10,11 @@ flaic-repo/
 ├── run_abc_results.py        # Yosys/Parmys + ABC 阶段复现脚本
 ├── collect_vtr_abc_stats.py  # 汇总 abc0.out / vpr*.out 到 Excel
 ├── benchmarks/verilog/       # 47 个基准的 Verilog 源码 + Koios include 头文件
-├── vtr_FLAIC/                # VTR/MCNC 基准 + FLAIC 架构结果
-├── vtr_ALM/                  # VTR/MCNC 基准 + ALM 架构结果
+├── vtr_FLAIC/                # VTR + FLAIC 架构结果
+├── vtr_ALM/                  # VTR + ALM 架构结果
 ├── koios_FLAIC/              # Koios 基准 + FLAIC 架构结果
 ├── koios_ALM/                # Koios 基准 + ALM 架构结果
-├── abc/                      # FLAIC 定制版 ABC 源码（带 Agdmap）
+├── abc/                      # FLAIC 定制版 ABC 源码
 │   ├── lib_all_big.dsd       # FLAIC 映射用 DSD 库
 │   └── lib_ALM.dsd           # ALM 映射用 DSD 库
 └── vtr9.0/                   # VTR 9.0 源码、架构 XML、flow 脚本
@@ -127,9 +127,9 @@ make ABC_USE_NO_PTHREADS=1       # 缺少 pthread 时
 
 | 目录             | 基准集             | 数量 | 内容                                                             | 大小       |
 | -------------- | --------------- | -- | -------------------------------------------------------------- | -------- |
-| `vtr_FLAIC/`   | VTR / MCNC 小型基准 | 22 | 22 个 `.abc.blif` + 22 个 `.abc_pipe.blif` + 21 个 `.parmys.blif` | ~395 MB  |
+| `vtr_FLAIC/`   | VTR | 22 | 22 个 `.abc.blif` + 22 个 `.abc_pipe.blif` | ~395 MB  |
 | `vtr_ALM/`     | 同上              | 22 | 同上                                                             | ~396 MB  |
-| `koios_FLAIC/` | Koios / ML 类基准  | 26 | 26 个 `.abc.blif` + 26 个 `.abc_pipe.blif`                       | ~1.21 GB |
+| `koios_FLAIC/` | Koios | 26 | 26 个 `.abc.blif` + 26 个 `.abc_pipe.blif`                       | ~1.21 GB |
 | `koios_ALM/`   | 同上              | 26 | 同上                                                             | ~1.20 GB |
 
 VTR 基准列表：`arm_core`、`bgm`、`blob_merge`、`boundtop`、`ch_intrinsics`、`diffeq1`、`diffeq2`、`LU32PEEng`、`LU64PEEng`、`LU8PEEng`、`mcml`、`mkDelayWorker32B`、`mkPktMerge`、`mkSMAdapter4B`、`raygentop`、`sha`、`or1200`、`spree`、`stereovision0` ~ `stereovision3`。
@@ -138,7 +138,6 @@ VTR 基准列表：`arm_core`、`bgm`、`blob_merge`、`boundtop`、`ch_intrinsi
 
 - `<bench>.abc.blif`：**非流水（combinational multiplier）网表**，乘法器为组合逻辑、无 `clk` 端口。
 - `<bench>.abc_pipe.blif`：**流水（pipelined multiplier）网表**，通过 `vtr9.0/vtr_flow/scripts/blif_pipe.py` 对非流水版做寄存边界变换得到：主输入及 adder 输入插 `.latch s s_latch`、adder 的 `sumout` 输出插 `.latch s_tmp s`、`multiply` 实例追加 `clk=<clk>` 端口；黑盒 `.model` 定义本身不变。该转换已在全部 22 个 VTR 基准上与现有 `.abc_pipe.blif` 逐项校验一致。
-- `<bench>.parmys.blif`：PARMYS（Yosys 前端）输出的原始网表，仅 VTR 基准目录中有，本流程不直接使用。
 
 ### 架构 XML 对照
 
@@ -149,9 +148,7 @@ VTR 基准列表：`arm_core`、`bgm`、`blob_merge`、`boundtop`、`ch_intrinsi
 
 `FLAIC.xml` 与 `ALM.xml` 的差异主要是开关延时与部分 LUT/多路器延时参数（Stratix-10 类 6-LUT 可切分 ALM 结构）；`*_com.xml` 是对应的组合乘法器版本。
 
-### 大文件说明
 
-`koios_FLAIC/dla_like.large/` 与 `koios_ALM/dla_like.large/` 各有 2 个 BLIF（约 115–137 MB），超过 GitHub 单文件 100 MB 上限，已在 `.gitignore` 中排除，**仅保留在虚拟机本地**。当前 `KOIOS_BENCHMARKS` 列表默认不含 `dla_like.large`（25 个 Koios 基准）；若需跑它，把 `"dla_like.large"` 加回 `KOIOS_BENCHMARKS` 即可，文件已齐全。
 
 ## 5. 复现 ABC 阶段（Yosys/Parmys + ABC 映射）
 
